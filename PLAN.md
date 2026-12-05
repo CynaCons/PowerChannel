@@ -92,6 +92,14 @@
 - [x] Test the 12 h recommendation and the POWERCHANNEL_MAX_WAIT override [agent: claude]
 - [x] Release 0.7.1 to PyPI and the MCP Registry [agent: claude]
 
+### v0.7.2 — README, landing page and feature options (2026-12-05)
+**Goal:** Present PowerChannel well on GitHub and the web, and give the owner a list of features to choose from.
+- [x] Refresh the competitor scan and list features to choose from (doc: https://claude.ai/artifact/UTxktbiDsyYdrnimXps89T) [agent: claude]
+- [x] README: hero, why, quick start, comparison; full setup kept below [agent: claude]
+- [x] Hero image in light and dark (docs/assets) [agent: claude]
+- [x] Landing page in site/, published by the Pages workflow [agent: claude]
+- [ ] Owner picks features from the list [agent: human]
+
 ## Future (Backlog)
 - Probe Gemini CLI, Grok and the desktop apps on the work computer (deferred from v0.5.0) [agent: claude]
 - Retest Cursor delivery after the review fixes once Cursor quota resets [agent: claude]
