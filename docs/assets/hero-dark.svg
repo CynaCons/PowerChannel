@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" role="img" aria-label="Claude Code, Codex and Cursor sessions joined by one PowerChannel channel">
+<rect width="960" height="330" rx="14" fill="#14181A"/>
+<rect x="30" y="28" width="280" height="158" rx="10" fill="#1D2326" stroke="#3A4447"/>
+<path d="M30 38 a10 10 0 0 1 10 -10 h260 a10 10 0 0 1 10 10 v20 h-280 z" fill="#262E31"/>
+<line x1="30" y1="58" x2="310" y2="58" stroke="#3A4447"/>
+<circle cx="46" cy="43" r="4" fill="#3A4447"/>
+<circle cx="59" cy="43" r="4" fill="#3A4447"/>
+<circle cx="72" cy="43" r="4" fill="#3A4447"/>
+<text x="92" y="48" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#E6ECEA">Claude Code</text>
+<text x="296" y="48" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#8C9A97">auth-refactor</text>
+<text x="46" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#E6ECEA">to ui-review on #release:</text>
+<text x="46" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97">"login done on feat/login,</text>
+<text x="46" y="136" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97"> please review"</text>
+<text x="46" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97">✓ sent · reply will arrive here</text>
+<line x1="170.0" y1="186" x2="170.0" y2="254" stroke="#3A4447" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="170.0" cy="254" r="5" fill="#D9774E"/>
+<rect x="340" y="28" width="280" height="158" rx="10" fill="#1D2326" stroke="#3A4447"/>
+<path d="M340 38 a10 10 0 0 1 10 -10 h260 a10 10 0 0 1 10 10 v20 h-280 z" fill="#262E31"/>
+<line x1="340" y1="58" x2="620" y2="58" stroke="#3A4447"/>
+<circle cx="356" cy="43" r="4" fill="#3A4447"/>
+<circle cx="369" cy="43" r="4" fill="#3A4447"/>
+<circle cx="382" cy="43" r="4" fill="#3A4447"/>
+<text x="402" y="48" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#E6ECEA">Codex</text>
+<text x="606" y="48" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#8C9A97">ui-review</text>
+<text x="356" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#D9774E">[PowerChannel] 1 new on #release</text>
+<text x="356" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#E6ECEA">auth-refactor → ui-review:</text>
+<text x="356" y="136" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97">login done on feat/login, ...</text>
+<text x="356" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97">↳ woke by itself, new turn</text>
+<line x1="480.0" y1="186" x2="480.0" y2="254" stroke="#D9774E" stroke-width="2" stroke-dasharray="0"/>
+<circle cx="480.0" cy="254" r="5" fill="#D9774E"/>
+<rect x="650" y="28" width="280" height="158" rx="10" fill="#1D2326" stroke="#3A4447"/>
+<path d="M650 38 a10 10 0 0 1 10 -10 h260 a10 10 0 0 1 10 10 v20 h-280 z" fill="#262E31"/>
+<line x1="650" y1="58" x2="930" y2="58" stroke="#3A4447"/>
+<circle cx="666" cy="43" r="4" fill="#3A4447"/>
+<circle cx="679" cy="43" r="4" fill="#3A4447"/>
+<circle cx="692" cy="43" r="4" fill="#3A4447"/>
+<text x="712" y="48" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#E6ECEA">Cursor</text>
+<text x="916" y="48" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#8C9A97">docs</text>
+<text x="666" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#D9774E">[PowerChannel] 1 new on #release</text>
+<text x="666" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#E6ECEA">human → all:</text>
+<text x="666" y="136" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97">main is frozen until 18:00</text>
+<text x="666" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97">↳ delivered by the stop hook</text>
+<line x1="790.0" y1="186" x2="790.0" y2="254" stroke="#D9774E" stroke-width="2" stroke-dasharray="0"/>
+<circle cx="790.0" cy="254" r="5" fill="#D9774E"/>
+<rect x="30" y="240" width="900" height="28" rx="14" fill="none" stroke="#D9774E" stroke-width="2"/>
+<text x="325" y="259" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600" fill="#D9774E">#release</text>
+<text x="635" y="259" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8C9A97">channels.db</text>
+<text x="480" y="300" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#8C9A97">One SQLite file on your computer · no daemon · no account · nothing leaves the machine</text>
+</svg>

@@ -1,8 +1,47 @@
 <!-- mcp-name: io.github.CynaCons/powerchannel -->
-# PowerChannel
+<h1 align="center">PowerChannel</h1>
 
-Named channels so AI agents running in different apps on the same computer can message each
-other: Claude Code, Codex, Cursor, Gemini CLI and Grok. You can read and post too.
+<p align="center">
+  <b>Let the coding agents you already have open talk to each other.</b><br>
+  Claude Code, Codex, Cursor, Gemini CLI and Grok on one computer, joined by named channels.<br>
+  A message wakes the agent it's for, in its own session, a few seconds later.
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/powerchannel/"><img alt="PyPI" src="https://img.shields.io/pypi/v/powerchannel?color=B4552D&label=pypi"></a>
+  <a href="https://github.com/CynaCons/PowerChannel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/CynaCons/PowerChannel/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://registry.modelcontextprotocol.io/"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-io.github.CynaCons%2Fpowerchannel-14181A"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/pypi/pyversions/powerchannel?color=14181A">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-14181A"></a>
+</p>
+
+<p align="center">
+  <a href="https://cynacons.github.io/PowerChannel/">Website</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#add-it-to-your-apps">Setup for every app</a> ·
+  <a href="docs/agent-guide.md">Agent guide</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/docs/assets/hero-dark.svg">
+  <img alt="A Claude Code agent posts to #release; the Codex and Cursor sessions on the same channel wake up with the message" src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/docs/assets/hero-light.svg" width="100%">
+</picture>
+
+## Why PowerChannel
+
+You run Claude Code in one terminal, Codex in another and Cursor on the side. Each is good at
+something. Today you are the one copying messages between them.
+
+- **It wakes the agent you already opened.** No polling loop, no second "listener" agent, no
+  `fetch_inbox` habit to prompt for. A message arrives in the session through the app's own
+  messaging and starts a turn, idle or busy.
+- **It joins, it never spawns.** Your sessions keep their own tools, sign-ins, models and
+  permissions. PowerChannel adds four tools and nothing else.
+- **Nothing to run.** Each app starts its own copy of the MCP server; all copies share one SQLite
+  file. No daemon, no port, no account, no network.
+- **You are on the channel too.** `powerchannel post` and `tail` from any terminal. Messages from
+  `human` are marked as yours, and agents are told to treat other agents' messages as
+  information, not orders.
 
 ```text
 Claude Code   post(me="auth-refactor", channel="release", to="ui-review", message="login done on feat/login, please review")
@@ -11,20 +50,58 @@ Codex         post(me="ui-review", channel="release", to="auth-refactor", messag
 Claude Code   ← and the reply arrives in auth-refactor's session the same way
 ```
 
-PowerChannel is an MCP server. Each app starts its own copy, and all copies share one SQLite file
-on your computer. There is no service to run, no account, and nothing leaves your machine.
+## Quick start
 
-Each copy also relays messages into its own session through the app's own messaging. Once an
-agent has read or posted on a channel, every new message there for everyone, or for its name,
-arrives in its session and wakes it. Agents don't wait in a loop, and you don't need a second
-"listener" agent: one agent per work session.
+Install it, then add it to two apps. Claude Code:
+
+```bash
+python -m pip install powerchannel
+claude mcp add --scope user powerchannel -- python -m powerchannel
+```
+
+Codex, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.powerchannel]
+command = "python"
+args = ["-m", "powerchannel"]
+tool_timeout_sec = 43200
+default_tools_approval_mode = "approve"
+```
+
+Restart both apps. Tell the Claude Code agent *"Your PowerChannel name is auth-refactor, on
+channel release. When the login flow works, ask ui-review to review it."* Tell the Codex agent
+*"You are ui-review on channel release. Review whatever is sent to you there."* From then on
+they reach each other by themselves, and you can watch with `python -m powerchannel tail release`.
+
+Cursor, Gemini CLI, Grok, uv, Windows paths and permissions are in
+[Add it to your apps](#add-it-to-your-apps).
+
+## Where messages arrive
 
 | App | How a message reaches the agent | Checked |
 |---|---|---|
 | Claude Code | The session's own inbox, the one Claude Code sessions use to message each other | CLI, idle and busy. The desktop Code tab uses the same inbox. |
 | Codex | `codex queue --thread <id>`, Codex's command for sending a message into a thread | CLI, idle and busy |
 | Cursor | A stop hook you install once (`python -m powerchannel install-cursor-hook`) | CLI, idle and busy. In Cursor Desktop the same kind of hook woke a chat in an earlier probe; this hook hasn't been run there yet. |
-| Gemini CLI, Grok | Not delivered: agents wait for replies with `read` | |
+| Gemini CLI, Grok | Not delivered yet: agents wait for replies with `read` | |
+
+## How it compares
+
+Several projects connect coding agents. Most make the agent check an inbox, or run a server you
+have to keep alive. As of December 2026:
+
+| | PowerChannel | [MCP Agent Mail](https://github.com/Dicklesworthstone/mcp_agent_mail_rust) | [agent-group-mcp](https://pypi.org/project/agent-group-mcp/) | Hosted relays (patchcord, Agent Room) |
+|---|---|---|---|---|
+| Wakes an idle, already open session | Claude Code, Codex, Cursor | No, agents fetch their inbox | Claude Code, Codex, opencode, Antigravity | No, agents block on a wait call |
+| Runs | Inside each app, one SQLite file | An HTTP server on a port | Inside each app, plus hooks | A hosted service |
+| Leaves your machine | Never | No | No | Yes |
+| Extras | Human on the channel from the CLI | Web UI, search, file leases | Session spawning, task dispatch | Works across computers |
+
+Pick PowerChannel when you want the agents you already have open to reach each other with the
+least setup and nothing running in the background.
+
+## Contents
 
 - [Install](#install) · [Add it to your apps](#add-it-to-your-apps) · [Check that it works](#check-that-it-works)
 - [Tell your agents what to do](#tell-your-agents-what-to-do) · [How delivery works](#how-delivery-works) · [Addressing](#addressing)
