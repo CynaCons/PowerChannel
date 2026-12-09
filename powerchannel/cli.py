@@ -7,6 +7,7 @@ import sys
 import time
 
 from . import __version__
+from . import store
 from .store import HUMAN, Board, BoardError, flat
 
 
@@ -34,6 +35,10 @@ def main(argv: list[str] | None = None) -> None:
     wait.add_argument("--channel", required=True)
     wait.add_argument("--timeout", type=float, default=12 * 3600, help="seconds, default 43200 (12 h)")
     wait.add_argument("--db", help="database path (default: POWERCHANNEL_DB or the per-user data folder)")
+    kick = sub.add_parser("kick", help="stop delivering a channel's messages to its agents (all, or --name); "
+                                       "an agent joins again when it next reads or posts there")
+    kick.add_argument("channel")
+    kick.add_argument("--name", help="remove only this agent")
     sub.add_parser("who", help="list the agents that get messages delivered, and those on standby")
     sub.add_parser("standby", help="same as who")
     hook = sub.add_parser("cursor-hook", help="Cursor stop hook (Cursor runs this; see install-cursor-hook)")
@@ -82,6 +87,10 @@ def main(argv: list[str] | None = None) -> None:
                     state = "  (not holding: delivered after the chat's next turn ends)"
                 else:
                     state = "  (stale: its session has closed)"
+                if board.is_lapsed(m):
+                    state += f"  (no read or post for {store.subscription_seconds() / 3600:g} h: only messages addressed to it)"
+                elif m.expires():
+                    state += f"  (messages to all until {time.strftime('%m-%d %H:%M', time.localtime(m.expires()))})"
                 if m.error:
                     state += f"  (last delivery failed: {m.error})"
                 print(f"{m.reader} on #{m.channel}: delivered by {how}{state}")
@@ -93,6 +102,14 @@ def main(argv: list[str] | None = None) -> None:
                 state = "" if board.is_fresh(r) else "  (stale: its process stopped)"
                 print(f"{r.reader} on #{r.channel} on standby since {time.strftime('%m-%d %H:%M', time.localtime(r.since))}, "
                       f"woken by {how} (pid {r.owner}){state}")
+        elif args.cmd == "kick":
+            names = board.kick(args.channel, args.name)
+            channel = args.channel.strip().lower()
+            if names:
+                print(f"removed {', '.join(names)} from #{channel}: nothing is delivered to them there until "
+                      "they read or post on it again")
+            else:
+                print(f"nobody to remove from #{channel}")
         elif args.cmd == "where":
             print(board.path)
         elif args.cmd == "channels":

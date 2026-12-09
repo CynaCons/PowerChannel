@@ -153,12 +153,24 @@ CREATE TABLE IF NOT EXISTS members (
     updated   REAL NOT NULL,     -- refreshed by the owner while it is alive
     delivered INTEGER NOT NULL,  -- newest message delivered (or the start, the newest at join)
     error     TEXT NOT NULL DEFAULT '',  -- the last failed delivery, '' after a success
+    renewed   REAL NOT NULL DEFAULT 0,   -- the agent's own last read or post here; messages to all stop subscription_seconds() later
     PRIMARY KEY (reader, channel)
 );
 """
 
 STANDBY_FRESH_SECONDS = 30  # a standby row whose owner hasn't refreshed it for this long is stale
 STANDBY_KEEP_SECONDS = 24 * 3600  # stale rows are deleted on the next post after this long
+
+
+def subscription_seconds() -> float:
+    """How long a membership lasts after the agent last read or posted on the channel: 4 h, or
+    POWERCHANNEL_SUBSCRIPTION_HOURS. 0 (or less) keeps memberships until the session closes."""
+    raw = os.environ.get("POWERCHANNEL_SUBSCRIPTION_HOURS", "").strip()
+    try:
+        hours = float(raw) if raw else 4.0
+    except ValueError:
+        hours = 4.0
+    return hours * 3600 if hours > 0 else 0.0
 
 
 @dataclass(frozen=True)
@@ -172,6 +184,16 @@ class Member:
     updated: float
     delivered: int
     error: str = ""
+    renewed: float = 0.0
+
+    def expires(self) -> float | None:
+        """When messages to everyone stop being delivered unless the agent reads or posts here
+        again (None: never). Messages addressed to it are still delivered after that."""
+        ttl = subscription_seconds()
+        return self.renewed + ttl if ttl else None
+
+
+_MEMBER_COLS = "reader, channel, route, address, owner, joined, updated, delivered, error, renewed"
 
 
 @dataclass(frozen=True)
@@ -198,12 +220,15 @@ class Board:
         self._db.executescript(CREATE_MEMBERS)
         for table, col, decl in (("messages", "recipient", "TEXT NOT NULL DEFAULT ''"),  # before 0.7
                                  ("seen", "delivered", "INTEGER NOT NULL DEFAULT 0"),
-                                 ("members", "error", "TEXT NOT NULL DEFAULT ''")):
+                                 ("members", "error", "TEXT NOT NULL DEFAULT ''"),
+                                 ("members", "renewed", "REAL NOT NULL DEFAULT 0")):  # before 0.8
             if col not in {r[1] for r in self._db.execute(f"PRAGMA table_info({table})")}:
                 try:
                     self._db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
                 except sqlite3.OperationalError:  # another process added it first
                     pass
+        # memberships from before 0.8 start their clock now rather than expiring at once
+        self._db.execute("UPDATE members SET renewed = ? WHERE renewed = 0", (time.time(),))
 
     def close(self) -> None:
         self._db.close()
@@ -425,35 +450,72 @@ class Board:
         return self._db.execute("SELECT COALESCE(MAX(id), 0) FROM messages WHERE channel = ?",
                                 (clean_name(channel, "channel"),)).fetchone()[0]
 
-    def join(self, reader: str, channel: str, route: str, address: str, owner: int) -> Member:
+    def join(self, reader: str, channel: str, route: str, address: str, owner: int,
+             renew: bool = True) -> Member:
         """Make `reader` a member of `channel`, reached through `route`/`address` by `owner`.
         Delivery starts after the newest of: what it has read, what was delivered to it, and (for
         a new member that never read the channel) the newest message when it joined. A member
-        row that exists keeps its position when a new owner (session or hook) takes it over."""
+        row that exists keeps its position when a new owner (session or hook) takes it over.
+        `renew` restarts the membership's clock (the agent itself read or posted); a takeover by
+        a delivery process (Cursor's hook) passes renew=False so it doesn't extend it."""
         reader, channel = clean_name(reader, "name"), clean_name(channel, "channel")
         now = time.time()
         self._write(
-            "INSERT INTO members (reader, channel, route, address, owner, joined, updated, delivered, error) "
+            "INSERT INTO members (reader, channel, route, address, owner, joined, updated, delivered, error, renewed) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE((SELECT last_id FROM seen WHERE reader = ? AND channel = ?), "
-            "(SELECT COALESCE(MAX(id), 0) FROM messages WHERE channel = ?)), '') "
+            "(SELECT COALESCE(MAX(id), 0) FROM messages WHERE channel = ?)), '', ?) "
             "ON CONFLICT (reader, channel) DO UPDATE SET "
             "route = excluded.route, address = CASE WHEN excluded.address = '' THEN members.address "
             "ELSE excluded.address END, owner = excluded.owner, "
             "updated = excluded.updated, error = CASE WHEN members.owner = excluded.owner "
-            "THEN members.error ELSE '' END",
-            (reader, channel, route, address, owner, now, now, reader, channel, channel),
+            "THEN members.error ELSE '' END, renewed = CASE WHEN ? THEN excluded.renewed "
+            "ELSE members.renewed END",
+            (reader, channel, route, address, owner, now, now, reader, channel, channel, now, int(renew)),
         )
         return self.get_member(reader, channel)  # type: ignore[return-value]
 
+    def renew(self, reader: str, channel: str) -> None:
+        """The agent itself read or posted on `channel`: restart its membership's clock."""
+        self._write("UPDATE members SET renewed = ? WHERE reader = ? AND channel = ?",
+                    (time.time(), clean_name(reader, "name"), clean_name(channel, "channel")))
+
+    @staticmethod
+    def is_lapsed(member: Member, now: float | None = None) -> bool:
+        """True when the agent hasn't read or posted on the channel for subscription_seconds():
+        messages to everyone are no longer delivered to it, only messages addressed to it."""
+        ttl = subscription_seconds()
+        return bool(ttl) and member.renewed < (time.time() if now is None else now) - ttl
+
+    def kick(self, channel: str, reader: str | None = None) -> list[str]:
+        """Remove every member of `channel` (or only `reader`), and their standby entries, so
+        nothing is delivered to them or wakes them any more. An agent joins again when it next
+        reads or posts there. Returns the names removed."""
+        channel = clean_name(channel, "channel")
+        where, params = "channel = ?", [channel]
+        if reader is not None:
+            where += " AND reader = ?"
+            params.append(clean_name(reader, "name"))
+        self._db.execute("BEGIN IMMEDIATE")
+        try:
+            names = {r[0] for r in self._db.execute(f"SELECT reader FROM members WHERE {where}", params)}
+            names |= {r[0] for r in self._db.execute(f"SELECT reader FROM standby WHERE {where}", params)}
+            self._db.execute(f"DELETE FROM members WHERE {where}", params)
+            self._db.execute(f"DELETE FROM standby WHERE {where}", params)
+            self._db.execute("COMMIT")
+        except BaseException:
+            self._db.execute("ROLLBACK")
+            raise
+        return sorted(names)
+
     def get_member(self, reader: str, channel: str) -> Member | None:
         row = self._db.execute(
-            "SELECT reader, channel, route, address, owner, joined, updated, delivered, error FROM members "
+            f"SELECT {_MEMBER_COLS} FROM members "
             "WHERE reader = ? AND channel = ?", (clean_name(reader, "name"), clean_name(channel, "channel")),
         ).fetchone()
         return Member(*row) if row else None
 
     def members(self, owner: int | None = None, channel: str | None = None) -> list[Member]:
-        sql = "SELECT reader, channel, route, address, owner, joined, updated, delivered, error FROM members WHERE 1 = 1"
+        sql = f"SELECT {_MEMBER_COLS} FROM members WHERE 1 = 1"
         params: list = []
         if owner is not None:
             sql += " AND owner = ?"
@@ -471,18 +533,20 @@ class Board:
                     (clean_name(reader, "name"), clean_name(channel, "channel")))
 
     def pending_for(self, member: Member, limit: int = READ_BATCH) -> tuple[list[Message], int]:
-        """Messages to deliver to `member`: from others, for everyone or for it, newer than both
-        what was delivered and what it has read. Returns (messages, newest id looked at)."""
+        """Messages to deliver to `member`: from others, for everyone or for it (only for it once
+        the membership has lapsed), newer than both what was delivered and what it has read. Returns (messages, newest id looked at)."""
         row = self._db.execute("SELECT last_id, delivered FROM seen WHERE reader = ? AND channel = ?",
                                (member.reader, member.channel)).fetchone()
         current = self.get_member(member.reader, member.channel) or member
         after = max(current.delivered, *(row or (0, 0)))
+        # a lapsed membership only gets messages addressed to it; the rest are passed over
+        wanted = (member.reader,) if self.is_lapsed(current) else ("", member.reader)
         rows = self._db.execute(
             "SELECT id, channel, author, text, created, recipient FROM messages "
             "WHERE channel = ? AND id > ? ORDER BY id LIMIT ?", (member.channel, after, limit),
         ).fetchall()
         newest = rows[-1][0] if rows else after
-        mine = [Message(*r) for r in rows if r[2] != member.reader and r[5] in ("", member.reader)]
+        mine = [Message(*r) for r in rows if r[2] != member.reader and r[5] in wanted]
         return mine, newest
 
     def mark_delivered(self, marks: list[tuple[str, str, int]], owner: int | None = None) -> bool:
@@ -535,9 +599,10 @@ class Board:
             fresh = time.time() - STANDBY_FRESH_SECONDS
             standby = sorted(r[0] for r in self._db.execute(
                 "SELECT reader FROM standby WHERE channel = ? AND updated > ?", (channel, fresh)))
+            ttl = subscription_seconds()
             live = sorted(r[0] for r in self._db.execute(
-                "SELECT reader FROM members WHERE channel = ? AND updated > ?",
-                (channel, fresh)))
+                "SELECT reader FROM members WHERE channel = ? AND updated > ? AND renewed >= ?",
+                (channel, fresh, time.time() - ttl if ttl else 0)))
             out.append({"channel": channel, "messages": count, "last": Message(*last),
                         "active": sorted(names | set(standby) | set(live)), "standby": standby,
                         "live": live})

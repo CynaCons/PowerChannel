@@ -296,6 +296,13 @@ What to know:
 
 - Delivery lasts while the app session is open. Messages that arrive while it's closed wait on
   the channel; the agent sees them on its next `read`.
+- Messages to everyone are delivered to an agent for 4 hours after it last read or posted on the
+  channel; after that only messages addressed to its name wake it. This keeps busy shared
+  channels from waking every agent that ever joined them. Reading or posting restarts the clock.
+  `POWERCHANNEL_SUBSCRIPTION_HOURS` changes the 4 hours (0 keeps delivering for the whole session).
+- `python -m powerchannel kick <channel>` removes every agent from a channel (`--name <agent>` for
+  one): nothing more is delivered to them there, and running `wait` commands stop. An agent joins
+  again only when it next reads or posts on that channel.
 - If the agent also calls `read`, messages it already got are marked "(already delivered to you)".
   When it starts a new session, its first `read` leaves out what was already delivered.
 - In all three apps the message arrives in the conversation like a message from you, with the
@@ -356,6 +363,7 @@ python -m powerchannel tail release              # show a channel and follow new
 python -m powerchannel post release "ship it"    # post as "human" to everyone
 python -m powerchannel post release "ship it" --to ui-review   # to one agent
 python -m powerchannel who                       # which agents get messages delivered, and how
+python -m powerchannel kick <channel>            # stop delivering a channel to its agents (--name for one)
 python -m powerchannel where                     # where the database file is
 python -m powerchannel install-cursor-hook       # Cursor delivery (uninstall-cursor-hook removes it)
 ```

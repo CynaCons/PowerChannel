@@ -1,48 +1,138 @@
 name: Publish
 
-# Push a tag like v0.5.0 to publish that version to PyPI and the MCP Registry.
-# PyPI uses trusted publishing (no token): the pypi.org project lists this repository,
-# workflow and the "pypi" environment as a trusted publisher. The MCP Registry uses GitHub OIDC.
-# Run it by hand (workflow_dispatch) to publish only server.json to the MCP Registry, for
-# example after a registry-side failure.
+# Merging a version bump to main IS the release:
+#
+# - push to main: when powerchannel/__init__.py names a version that has no tag yet, this
+#   workflow creates the v<version> tag and GitHub Release on the merged commit, then
+#   publishes to PyPI and the MCP Registry. Nothing needs a machine that can push tags.
+# - push of a v* tag: the original path, kept so a tag pushed by hand still publishes.
+# - workflow_dispatch: with registry_only (the default), publish only server.json to the MCP
+#   Registry, for example after a registry-side failure. Without it, release `ref` like a merge.
+#
+# PyPI uses trusted publishing (no token): the pypi.org project lists this repository, this
+# workflow file (keep its name: publish.yml) and the "pypi" environment. The MCP Registry
+# uses GitHub OIDC.
 
 on:
   push:
+    branches: [main]
+    paths-ignore: ["site/**"]
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      registry_only:
+        description: "Only publish server.json to the MCP Registry"
+        type: boolean
+        default: true
+      ref:
+        description: "Commit SHA or branch to release (when not registry_only)"
+        required: false
+        default: main
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
+  release:
+    if: github.event_name != 'workflow_dispatch' || !inputs.registry_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      skip: ${{ steps.v.outputs.skip }}
+      tag: ${{ steps.v.outputs.tag }}
+      sha: ${{ steps.v.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.sha }}
+          fetch-depth: 0
+
+      - name: Work out the version and whether it is already released
+        id: v
+        run: |
+          VERSION=$(python3 -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('powerchannel/__init__.py').read()).group(1))")
+          SRV=$(python3 -c "import json; d=json.load(open('server.json')); print(d['version'], d['packages'][0]['version'])")
+          if [ "$SRV" != "$VERSION $VERSION" ]; then
+            echo "server.json versions ($SRV) do not match __init__.py $VERSION" >&2; exit 1
+          fi
+          TAG="v$VERSION"
+          SHA=$(git rev-parse HEAD)
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            if [ "${{ github.ref_name }}" != "$TAG" ]; then
+              echo "tag ${{ github.ref_name }} does not match __version__ $VERSION" >&2; exit 1
+            fi
+            SKIP=false
+          elif git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            SKIP=true  # this version is out already: an ordinary merge
+          else
+            SKIP=false
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+          echo "version $VERSION, tag $TAG at $SHA, already released: $SKIP"
+
+      - uses: actions/setup-python@v5
+        if: steps.v.outputs.skip != 'true'
+        with:
+          python-version: "3.13"
+
+      - name: Test
+        if: steps.v.outputs.skip != 'true'
+        run: |
+          pip install -e ".[dev]" build
+          python -m pytest -q
+
+      - name: Build
+        if: steps.v.outputs.skip != 'true'
+        run: python -m build
+
+      - name: Create the tag and GitHub Release
+        if: steps.v.outputs.skip != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ steps.v.outputs.sha }}
+          files: dist/*
+          generate_release_notes: true
+
+      - name: Keep the built package for PyPI
+        if: steps.v.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
   pypi:
-    if: github.event_name == 'push'
+    needs: release
+    if: needs.release.outputs.skip == 'false'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: "3.13"
-      - name: Check the tag matches the package and server.json versions
-        run: |
-          tag="${GITHUB_REF_NAME#v}"
-          pkg=$(python -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('powerchannel/__init__.py').read()).group(1))")
-          srv=$(python -c "import json; d=json.load(open('server.json')); print(d['version'], d['packages'][0]['version'])")
-          echo "tag=$tag package=$pkg server.json=$srv"
-          test "$tag" = "$pkg" && test "$srv" = "$tag $tag"
-      - run: pip install build && python -m build
+          name: dist
+          path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
 
   mcp-registry:
-    needs: pypi
-    if: always() && (needs.pypi.result == 'success' || needs.pypi.result == 'skipped')
+    needs: [release, pypi]
+    # after a release that reached PyPI, or alone when dispatched with registry_only
+    if: always() && (needs.pypi.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.registry_only))
     runs-on: ubuntu-latest
     permissions:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.sha || github.sha }}
       - name: Install mcp-publisher
         run: |
           curl -sfL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.13/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
