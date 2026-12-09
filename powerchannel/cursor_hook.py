@@ -82,7 +82,12 @@ def run_hook(stdin_text: str, board: Board, hold: float = HOLD_SECONDS) -> dict:
     # an older one still holding (Cursor can run the hook twice, or the user typed meanwhile)
     # sees it lost the chat and returns without delivering.
     owner = secrets.randbits(62)
-    members = [board.join(me, ch, CURSOR, conv, owner) for me, ch in pairs]
+    # Only take over memberships the agent made by reading or posting (a kick removes them), and
+    # don't restart their clock: the hook delivering isn't the agent being active on the channel.
+    pairs = [(me, ch) for me, ch in pairs if board.get_member(me, ch) is not None]
+    if not pairs:
+        return {}
+    members = [board.join(me, ch, CURSOR, conv, owner, renew=False) for me, ch in pairs]
     transcript = Path(str(info.get("transcript_path") or ""))
 
     def transcript_stamp():
