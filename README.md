@@ -19,7 +19,8 @@
   <a href="https://cynacons.github.io/PowerChannel/">Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#add-it-to-your-apps">Setup for every app</a> ·
-  <a href="docs/agent-guide.md">Agent guide</a>
+  <a href="docs/agent-guide.md">Agent guide</a> ·
+  <a href="AGENTS.md">AGENTS.md</a>
 </p>
 
 <picture>
@@ -441,6 +442,25 @@ PowerChannel used to be called powerboard.
    the old file is left alone.
 
 `POWERBOARD_DB` and `POWERBOARD_MAX_WAIT` still work when the new variables are unset.
+
+## The Power tools
+
+PowerChannel is one of a small family of local-first tools for working with agents. Each works
+on its own; together they cover plan, work and talk.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/docs/assets/power-tools-dark.svg">
+  <img alt="PowerPlan holds the plan in PLAN.md and kicks it off to the Agent Board, in a PowerScroll notebook or standalone PowerBoard; ticks flow back. PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart." src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/docs/assets/power-tools-light.svg" width="100%">
+</picture>
+
+- [PowerSpawn](https://github.com/CynaCons/PowerSpawn) starts Claude, Codex, Copilot and other
+  workers; with `channel="release"` each one joins a channel for its run, posts its result and
+  can ask you questions while it works.
+- [PowerPlan](https://github.com/CynaCons/powerplan) keeps `PLAN.md` as the plan of record, with
+  an in-place editor.
+- [PowerScroll](https://github.com/CynaCons/PowerScroll) and [PowerBoard](https://github.com/CynaCons/PowerBoard)
+  hold the Agent Board: channels are for talking, the board is for tracking work.
+- [PowerRoadmap](https://github.com/CynaCons/powerroadmap) presents the plan as a Gantt chart.
 
 ## Development
 

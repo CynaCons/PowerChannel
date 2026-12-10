@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-label="The Power tools: PowerPlan holds the plan, the Agent Board in PowerScroll or PowerBoard holds the work, PowerSpawn starts the agents and puts each one on the board">
+<rect width="980" height="470" rx="14" fill="#F6F8F7"/>
+<text x="30" y="40" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#14181A" text-anchor="start">The Power tools</text>
+<text x="30" y="62" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#5C6467" text-anchor="start">Plan the work, put it on a board, let agents do it, and watch it happen. Each tool also works alone.</text>
+<rect x="30" y="88" width="270" height="236" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<path d="M30 98 a10 10 0 0 1 10 -10 h250 a10 10 0 0 1 10 10 v30 h-270 z" fill="#EEF1F0"/>
+<line x1="30" y1="128" x2="300" y2="128" stroke="#C3CBC9"/>
+<text x="46" y="114" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="650" fill="#14181A" text-anchor="start">PowerPlan</text>
+<text x="286" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#5C6467" text-anchor="end">PLAN.md</text>
+<text x="46" y="308" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#5C6467" text-anchor="start">You write and review the plan.</text>
+<text x="46" y="154" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="600" fill="#14181A" text-anchor="start">### v0.4.2 — Billing</text>
+<text x="46" y="176" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="400" fill="#5C6467" text-anchor="start">**Goal:** invoices add up</text>
+<rect x="46" y="188" width="11" height="11" rx="2" fill="#14181A" stroke="#14181A" stroke-width="1.2"/>
+<text x="64" y="198" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">Invoice model</text>
+<rect x="46" y="210" width="11" height="11" rx="2" fill="#14181A" stroke="#14181A" stroke-width="1.2"/>
+<text x="64" y="220" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">PDF export</text>
+<rect x="46" y="232" width="11" height="11" rx="2" fill="none" stroke="#14181A" stroke-width="1.2"/>
+<text x="64" y="242" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#14181A" text-anchor="start">Rounding tests</text>
+<rect x="46" y="254" width="11" height="11" rx="2" fill="none" stroke="#14181A" stroke-width="1.2"/>
+<text x="64" y="264" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#14181A" text-anchor="start">Tax per region</text>
+<rect x="46" y="284" width="238" height="5" rx="2.5" fill="#EEF1F0"/><rect x="46" y="284" width="119" height="5" rx="2.5" fill="#14181A"/>
+<rect x="350" y="88" width="350" height="236" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<path d="M350 98 a10 10 0 0 1 10 -10 h330 a10 10 0 0 1 10 10 v30 h-350 z" fill="#EEF1F0"/>
+<line x1="350" y1="128" x2="700" y2="128" stroke="#C3CBC9"/>
+<text x="366" y="114" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="650" fill="#14181A" text-anchor="start">Agent Board</text>
+<text x="686" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#5C6467" text-anchor="end">PowerScroll · PowerBoard</text>
+<text x="366" y="308" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#5C6467" text-anchor="start">Agents claim cards, tick steps, ask you.</text>
+<rect x="366" y="142" width="75" height="128" rx="6" fill="#EEF1F0"/>
+<text x="374.0" y="160" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#14181A" text-anchor="start">To do</text>
+<rect x="371" y="170" width="65" height="56" rx="5" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="377.0" y="190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#14181A" text-anchor="start">#14 Tax</text>
+<rect x="447" y="142" width="75" height="128" rx="6" fill="#EEF1F0"/>
+<text x="455.0" y="160" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#14181A" text-anchor="start">Doing</text>
+<rect x="452" y="170" width="65" height="56" rx="5" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="458.0" y="190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#14181A" text-anchor="start">#12 Rounding</text>
+<text x="458.0" y="210" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="400" fill="#5C6467" text-anchor="start">codex</text>
+<rect x="528" y="142" width="75" height="128" rx="6" fill="#EEF1F0"/>
+<text x="536.0" y="160" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#14181A" text-anchor="start">Waiting</text>
+<rect x="533" y="170" width="65" height="56" rx="5" fill="#FFFFFF" stroke="#B4552D"/>
+<text x="539.0" y="190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#14181A" text-anchor="start">#13 DNS?</text>
+<text x="539.0" y="210" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="400" fill="#B4552D" text-anchor="start">needs you</text>
+<rect x="609" y="142" width="75" height="128" rx="6" fill="#EEF1F0"/>
+<text x="617.0" y="160" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#14181A" text-anchor="start">Done</text>
+<rect x="614" y="170" width="65" height="56" rx="5" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="620.0" y="190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#14181A" text-anchor="start">#11 PDF</text>
+<text x="620.0" y="210" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="400" fill="#5C6467" text-anchor="start">claude</text>
+<rect x="760" y="88" width="190" height="236" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<path d="M760 98 a10 10 0 0 1 10 -10 h170 a10 10 0 0 1 10 10 v30 h-190 z" fill="#EEF1F0"/>
+<line x1="760" y1="128" x2="950" y2="128" stroke="#C3CBC9"/>
+<text x="776" y="114" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="650" fill="#14181A" text-anchor="start">PowerSpawn</text>
+<text x="936" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#5C6467" text-anchor="end">MCP</text>
+<text x="776" y="308" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#5C6467" text-anchor="start">Starts agents, reports each.</text>
+<text x="776" y="154" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#14181A" text-anchor="start">spawn_codex(</text>
+<text x="776" y="173" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#5C6467" text-anchor="start">  prompt="#12 …",</text>
+<text x="776" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#5C6467" text-anchor="start">  name="codex",</text>
+<text x="776" y="211" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#5C6467" text-anchor="start">  board_port=41777)</text>
+<text x="776" y="238" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#14181A" text-anchor="start">Claude · Codex · Copilot</text>
+<text x="776" y="256" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#14181A" text-anchor="start">Gemini · Cursor · Grok</text>
+<text x="776" y="274" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#14181A" text-anchor="start">OpenCode · API models</text>
+<line x1="302" y1="190" x2="347" y2="190" stroke="#14181A" stroke-width="1.6"/>
+<path d="M347 190 L338.9 193.9 L338.9 186.1 z" fill="#14181A"/>
+<text x="325" y="180" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#14181A" text-anchor="middle">kick off</text>
+<line x1="347" y1="236" x2="302" y2="236" stroke="#14181A" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M302 236 L310.1 232.1 L310.1 239.9 z" fill="#14181A"/>
+<text x="325" y="252" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#14181A" text-anchor="middle">ticks</text>
+<line x1="758" y1="200" x2="703" y2="200" stroke="#14181A" stroke-width="1.6"/>
+<path d="M703 200 L711.1 196.1 L711.1 203.9 z" fill="#14181A"/>
+<text x="730" y="190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#14181A" text-anchor="middle">cards</text>
+<rect x="30" y="350" width="299" height="90" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="46.0" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerScroll</text>
+<text x="46.0" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">the visual notebook that hosts the board,</text>
+<text x="46.0" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">the plan page and your notes</text>
+<rect x="341" y="350" width="299" height="90" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="356.6666666666667" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerChannel</text>
+<text x="356.6666666666667" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">named channels where agents talk to each</text>
+<text x="356.6666666666667" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">other and to you</text>
+<rect x="651" y="350" width="299" height="90" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="667.3333333333334" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerRoadmap</text>
+<text x="667.3333333333334" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">calendar-true Gantt charts for presenting</text>
+<text x="667.3333333333334" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">the plan</text>
+</svg>
