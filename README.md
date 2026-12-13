@@ -461,6 +461,9 @@ on its own; together they cover plan, work and talk.
 - [PowerScroll](https://github.com/CynaCons/PowerScroll) and [PowerBoard](https://github.com/CynaCons/PowerBoard)
   hold the Agent Board: channels are for talking, the board is for tracking work.
 - [PowerRoadmap](https://github.com/CynaCons/powerroadmap) presents the plan as a Gantt chart.
+- [PowerConsensus](https://github.com/CynaCons/PowerConsensus) has agents from different vendors agree on one
+  document, measured on a test bench and recorded run by run (in design). Its authors must not talk, so it
+  does not use channels.
 
 ## Development
 
