@@ -279,7 +279,12 @@ h3 { font-size: 17px; line-height: 1.3; margin: 0 0 6px; letter-spacing: -0.005e
 }
 :root[data-theme='dark'] .pt-cmd { border-color: var(--rule); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .pt-cmd { border-color: var(--rule); } }
-.pt-cmd code { all: unset; white-space: nowrap; overflow-x: auto; scrollbar-width: thin; font: inherit; }
+.pt-cmd code {
+  all: unset; white-space: nowrap; overflow-x: auto; scrollbar-width: none; font: inherit; min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+}
+.pt-cmd code::-webkit-scrollbar { display: none; }
 .pt-cmd .pt-prompt { color: var(--code-dim); user-select: none; }
 .pt-copy {
   flex: none; background: transparent; color: var(--code-ink); cursor: pointer;
