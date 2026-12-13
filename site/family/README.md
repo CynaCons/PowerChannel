@@ -1,0 +1,36 @@
+# Power tools site system
+
+This folder is shared by the six Power tools sites (PowerPlan, PowerBoard,
+PowerSpawn, PowerChannel, PowerScroll, PowerRoadmap). Every repository has an
+identical copy at `site/family/`. **Change it in one repository, then copy the
+folder to the other five**, so the family stays one family.
+
+| File | What it does |
+|---|---|
+| `power.css` | Tokens (palette, type, tool hues), light/dark, and the components below |
+| `power.js` | Renders the family bar and the "Power tools" section, the theme switch, copy buttons, tool marks |
+| `fonts/` | Recursive and Inter (SIL OFL), self-hosted: no font CDN |
+| `marks/*.svg` | One favicon per tool |
+| `power-tools-*.svg` | The family diagram (light and dark) |
+
+A page opts in with `<html data-tool="plan|board|spawn|channel|scroll|roadmap">`,
+links `family/power.css` and `family/power.js`, and places
+`<div data-pt-familybar></div>` at the top and `<div data-pt-family="family/"></div>`
+before the footer. The tool's hue then colours its mark, kickers, links and the
+stripe on its frames.
+
+Rules:
+
+- Palette from PowerScroll's diagram tokens: TINT `#EEF1F0`, INK `#14181A`,
+  RULE `#C3CBC9`. FAULT `#B4552D` marks a thing that needs you, never decoration.
+- Screenshots come from the running app, framed like an app diagram: title band,
+  hairline, mono badge saying where the capture came from.
+- Check both light and dark before publishing. The theme switch cycles
+  Auto, Light, Dark and is remembered in `localStorage` (`power-tools-theme`).
+
+Components: `.pt-hero` (`.pt-hero-title`, `.pt-hero-copy`, `.pt-hero-figure`),
+`.pt-section` / `.pt-section-alt`, `.pt-section-head`, `.pt-kicker`, `.pt-display`,
+`.pt-lede`, `.pt-split`, `.pt-grid-2/3/4`, `.pt-card`, `.pt-steps`, `.pt-ticks`,
+`.pt-frame`, `.pt-badge`, `.pt-code`, `.pt-cmd` (+ `.pt-copy[data-copy]`),
+`.pt-table`, `.pt-faq`, `.pt-btn` / `.pt-btn-quiet`, `.pt-link`, `.pt-footer`,
+`.pt-light-only` / `.pt-dark-only` for image pairs.

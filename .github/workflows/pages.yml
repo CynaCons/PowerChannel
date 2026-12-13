@@ -1,6 +1,7 @@
 name: Pages
 
-# Publishes the landing page in site/ to https://cynacons.github.io/PowerChannel/
+# Publishes the landing page in site/ (on the shared Power tools system in
+# site/family/) to https://cynacons.github.io/PowerChannel/
 # on every push to main that changes it, or by hand.
 
 on:
