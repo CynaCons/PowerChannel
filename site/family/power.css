@@ -1,6 +1,6 @@
 /* Power tools: the shared site system.
-   One copy of this folder (site/family/) lives in each of the six Power tools
-   repos and the copies are identical. Change it in one, copy it to all six.
+   One copy of this folder (site/family/) lives in each of the seven Power tools
+   repos and the copies are identical. Change it in one, copy it to all seven.
 
    Palette: PowerScroll src/diagram/tokens.ts (TINT, INK, RULE) and the family
    diagram. Each tool adds one hue, set by <html data-tool="…">, used for its
@@ -46,6 +46,7 @@
   --hue-plan: #0b7a83;     --hue-plan-d: #4fc6cf;
   --hue-channel: #966400;  --hue-channel-d: #e0b04a;
   --hue-roadmap: #be3468;  --hue-roadmap-d: #f17ca7;
+  --hue-consensus: #62700f; --hue-consensus-d: #b8c95a;
 
   --tool: var(--ink);
 
@@ -68,6 +69,7 @@
 :root[data-tool='plan'] { --tool: var(--hue-plan); }
 :root[data-tool='channel'] { --tool: var(--hue-channel); }
 :root[data-tool='roadmap'] { --tool: var(--hue-roadmap); }
+:root[data-tool='consensus'] { --tool: var(--hue-consensus); }
 
 /* Dark: by the system, unless the visitor picked a theme (data-theme). */
 @media (prefers-color-scheme: dark) {
@@ -77,7 +79,7 @@
     --code-bg: #0b0e0f; --code-ink: #dfe6e4; --code-dim: #7c8987;
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -26px rgba(0, 0, 0, 0.8);
     --hue-scroll: var(--hue-scroll-d); --hue-board: var(--hue-board-d); --hue-spawn: var(--hue-spawn-d);
-    --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d);
+    --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d);
     color-scheme: dark;
   }
 }
@@ -87,7 +89,7 @@
   --code-bg: #0b0e0f; --code-ink: #dfe6e4; --code-dim: #7c8987;
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -26px rgba(0, 0, 0, 0.8);
   --hue-scroll: var(--hue-scroll-d); --hue-board: var(--hue-board-d); --hue-spawn: var(--hue-spawn-d);
-  --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d);
+  --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d);
   color-scheme: dark;
 }
 
@@ -146,6 +148,7 @@ kbd {
 .pt-mark[data-m='plan'] { --mark: var(--hue-plan); }
 .pt-mark[data-m='channel'] { --mark: var(--hue-channel); }
 .pt-mark[data-m='roadmap'] { --mark: var(--hue-roadmap); }
+.pt-mark[data-m='consensus'] { --mark: var(--hue-consensus); }
 .pt-mark-sm { width: 16px; height: 16px; border-radius: 4px; }
 
 /* ---------- Family bar (rendered by power.js) ---------- */
@@ -159,6 +162,7 @@ kbd {
   letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; color: var(--ink);
   text-decoration: none; white-space: nowrap;
 }
+.pt-familybar nav { min-width: 0; flex: 0 1 auto; }
 .pt-familybar ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
 .pt-familybar ul::-webkit-scrollbar { display: none; }
 .pt-familybar li a {
@@ -415,8 +419,8 @@ h3 { font-size: 17px; line-height: 1.3; margin: 0 0 6px; letter-spacing: -0.005e
 
 /* ---------- Family section (rendered by power.js) ---------- */
 .pt-family { padding: clamp(64px, 8vw, 96px) 0; background: var(--band); border-bottom: 1px solid var(--rule-soft); }
-.pt-family-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 900px) { .pt-family-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pt-family-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1000px) { .pt-family-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .pt-family-grid { grid-template-columns: 1fr; } }
 .pt-family-card {
   display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start;
@@ -461,4 +465,4 @@ h3 { font-size: 17px; line-height: 1.3; margin: 0 0 6px; letter-spacing: -0.005e
   .pt-familybar, .pt-header, .pt-family { display: none; }
   .pt-hero { background: none; }
 }
-.pt-split > *, .pt-grid > *, .pt-steps > li { min-width: 0; }
+.pt-split > *, .pt-grid > *, .pt-steps > li, .pt-hero .pt-wrap > * { min-width: 0; }
