@@ -30,7 +30,7 @@
     spawn: '<circle cx="6" cy="12" r="2.4" fill="currentColor"/><path ' + G + ' d="M8.2 11l7.3-4.5M8.4 12h7M8.2 13l7.3 4.5"/><circle cx="18" cy="6" r="1.9" fill="currentColor"/><circle cx="18" cy="12" r="1.9" fill="currentColor"/><circle cx="18" cy="18" r="1.9" fill="currentColor"/>',
     channel: '<path ' + G + ' d="M4 6.5h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-3 2.5v-2.5H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" transform="translate(1 -1)"/><path ' + G + ' d="M17.5 10h1.5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v2.2L15.5 18H12a2 2 0 0 1-2-1.6"/>',
     scroll: '<rect x="4" y="4.5" width="7" height="15" rx="1.6" ' + G + '/><rect x="13.5" y="4.5" width="6.5" height="10" rx="1.6" ' + G + '/><path ' + G + ' d="M6.5 8.5h2M6.5 12h2"/>',
-    roadmap: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M4.5 6.5h7M9 12h9M14 17.5h5.5"/>',
+    roadmap: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M3.5 5.5h8M8 11h7"/><path fill="currentColor" d="M18.5 13.2l4.3 4.3-4.3 4.3-4.3-4.3z"/>',
     consensus: '<circle cx="6" cy="6" r="1.9" fill="currentColor"/><circle cx="6" cy="12" r="1.9" fill="currentColor"/><circle cx="6" cy="18" r="1.9" fill="currentColor"/><path ' + G + ' d="M8.5 7.5l7.3 4M8.6 12h7M8.5 16.5l7.3-4"/><circle cx="18" cy="12" r="2.4" fill="currentColor"/>'
   };
   function markSvg(id) {
