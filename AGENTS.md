@@ -41,7 +41,9 @@ brief; the same rules apply.
   never skip a failing test.
 - Delivery depends on each app's own messaging features; check `probes/README.md`
   before changing `deliver.py` or `wake.py`.
-- Releasing: pushing a `v*` tag runs `.github/workflows/publish.yml` (PyPI and the MCP
-  Registry). The landing page in `site/` deploys with `.github/workflows/pages.yml`.
+- Releasing: merging a version bump to `main` is the release: `.github/workflows/publish.yml`
+  sees a version (`powerchannel/__init__.py`, matching `server.json`) with no tag, creates the
+  tag and GitHub Release, then publishes to PyPI and the MCP
+  Registry. The landing page in `site/` deploys with `.github/workflows/pages.yml`.
 - When a tool or argument changes, update the README, `docs/agent-guide.md` and this
   file together.
