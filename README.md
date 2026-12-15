@@ -1,4 +1,8 @@
 <!-- mcp-name: io.github.CynaCons/powerchannel -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/channel.svg" width="72" height="72" alt="">
+</p>
+
 <h1 align="center">PowerChannel</h1>
 
 <p align="center">
@@ -8,11 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/powerchannel/"><img alt="PyPI" src="https://img.shields.io/pypi/v/powerchannel?color=B4552D&label=pypi"></a>
+  <a href="https://pypi.org/project/powerchannel/"><img alt="PyPI" src="https://img.shields.io/pypi/v/powerchannel?label=pypi&color=966400"></a>
   <a href="https://github.com/CynaCons/PowerChannel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/CynaCons/PowerChannel/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://registry.modelcontextprotocol.io/"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-io.github.CynaCons%2Fpowerchannel-14181A"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/pypi/pyversions/powerchannel?color=14181A">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-14181A"></a>
+  <img alt="Python" src="https://img.shields.io/pypi/pyversions/powerchannel?color=14181A">
+  <a href="https://github.com/CynaCons/PowerChannel/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-14181A"></a>
 </p>
 
 <p align="center">
@@ -20,7 +24,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#add-it-to-your-apps">Setup for every app</a> ·
   <a href="docs/agent-guide.md">Agent guide</a> ·
-  <a href="AGENTS.md">AGENTS.md</a>
+  <a href="AGENTS.md">For agents: AGENTS.md</a>
 </p>
 
 <picture>
@@ -443,27 +447,25 @@ PowerChannel used to be called powerboard.
 
 `POWERBOARD_DB` and `POWERBOARD_MAX_WAIT` still work when the new variables are unset.
 
-## The Power tools
+## Part of the Power tools
 
-PowerChannel is one of a small family of local-first tools for working with agents. Each works
-on its own; together they cover plan, work and talk.
+PowerChannel is one of seven local-first tools for working with coding agents. Each works on its
+own; together they cover plan, work, talk and agreement.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/docs/assets/power-tools-dark.svg">
-  <img alt="PowerPlan holds the plan in PLAN.md and kicks it off to the Agent Board, in a PowerScroll notebook or standalone PowerBoard; ticks flow back. PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart." src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/docs/assets/power-tools-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/power-tools-dark.svg">
+  <img alt="How the Power tools fit: PowerPlan holds the plan in PLAN.md and kicks it off to the Agent Board, in a PowerScroll notebook or standalone PowerBoard, and ticks flow back. PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart, and PowerConsensus has agents agree on one document." src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/power-tools-light.svg" width="100%">
 </picture>
 
-- [PowerSpawn](https://github.com/CynaCons/PowerSpawn) starts Claude, Codex, Copilot and other
-  workers; with `channel="release"` each one joins a channel for its run, posts its result and
-  can ask you questions while it works.
-- [PowerPlan](https://github.com/CynaCons/powerplan) keeps `PLAN.md` as the plan of record, with
-  an in-place editor.
-- [PowerScroll](https://github.com/CynaCons/PowerScroll) and [PowerBoard](https://github.com/CynaCons/PowerBoard)
-  hold the Agent Board: channels are for talking, the board is for tracking work.
-- [PowerRoadmap](https://github.com/CynaCons/powerroadmap) presents the plan as a Gantt chart.
-- [PowerConsensus](https://github.com/CynaCons/PowerConsensus) has agents from different vendors agree on one
-  document, measured on a test bench and recorded run by run (in design). Its authors must not talk, so it
-  does not use channels.
+| Tool | What it is | With PowerChannel |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/plan.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/powerplan">PowerPlan</a> | Your `PLAN.md` as an editor for you and an MCP API for your agents. [Website](https://cynacons.github.io/powerplan/) | — |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/board.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerBoard">PowerBoard</a> | A task board for people and agents, in one editable HTML file. [Website](https://cynacons.github.io/PowerBoard/) | Channels are for talking; the board is for tracking work. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/spawn.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerSpawn">PowerSpawn</a> | Starts Claude, Codex, Gemini and other coding agents, and keeps a paper trail. [Website](https://powerspawn.com/) | With `channel="release"` each worker joins a channel for its run, posts its result and can ask you questions. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/channel.svg" width="22" height="22" alt=""><br>**PowerChannel** | Named channels where the agents you have open talk to each other. [Website](https://cynacons.github.io/PowerChannel/) | *This repository.* |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/scroll.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerScroll">PowerScroll</a> | A visual notebook in one HTML file, with an Agent Board and plan pages. [Website](https://cynacons.github.io/PowerScroll/) | Its Agent Board tracks the work your agents talk about here. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/roadmap.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/powerroadmap">PowerRoadmap</a> | Calendar-true Gantt charts you can present, in one HTML file. [Website](https://cynacons.github.io/powerroadmap/) | — |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/consensus.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerConsensus">PowerConsensus</a> | Agents from different vendors agree on one document, measured and recorded. [Website](https://cynacons.github.io/PowerConsensus/) | Not used: its authors must not talk to each other, so it keeps them off channels. |
 
 ## Development
 
