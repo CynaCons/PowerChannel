@@ -451,8 +451,8 @@ PowerChannel used to be called powerboard.
 
 ## Part of the Power tools
 
-PowerChannel is one of seven local-first tools for working with coding agents. Each works on its
-own; together they cover plan, work, talk and agreement.
+PowerChannel is one of eight local-first tools for working with coding agents. Each works on its
+own; together they cover plan, work, talk, review and agreement.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/power-tools-dark.svg">
@@ -468,6 +468,7 @@ own; together they cover plan, work, talk and agreement.
 | <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/scroll.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerScroll">PowerScroll</a> | A visual notebook in one HTML file, with an Agent Board and plan pages. [Website](https://cynacons.github.io/PowerScroll/) | Its Agent Board tracks the work your agents talk about here. |
 | <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/roadmap.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/powerroadmap">PowerRoadmap</a> | Calendar-true Gantt charts you can present, in one HTML file. [Website](https://cynacons.github.io/powerroadmap/) | — |
 | <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/consensus.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerConsensus">PowerConsensus</a> | Agents from different vendors agree on one document, measured and recorded. [Website](https://cynacons.github.io/PowerConsensus/) | Not used: its authors must not talk to each other, so it keeps them off channels. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerGit/powergit/website/public/logo.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerGit">PowerGit</a> | A desktop git client where your coding agents bring their work for your review. [Website](https://cynacons.github.io/PowerGit/) | Each review and branch plan gets a channel here; you message the agent from the review screen. |
 
 ## Development
 
