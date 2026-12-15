@@ -437,7 +437,9 @@ Codex, in its `env = { ... }`, since it doesn't pass your environment to MCP ser
 PowerChannel used to be called powerboard.
 
 1. `python -m pip uninstall powerboard`, then install PowerChannel as above. Don't
-   `pip install powerboard` again: that PyPI name belongs to an unrelated project.
+   `pip install powerboard` again: that PyPI name belongs to an unrelated project. (The
+   [PowerBoard](https://github.com/CynaCons/PowerBoard) in the Power tools today is a
+   different tool, the task board, and is not on PyPI.)
 2. Remove the old `powerboard` server from each app (for example
    `claude mcp remove --scope user powerboard`) and add `powerchannel` as above. Tool names are
    unchanged.
