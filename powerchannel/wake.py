@@ -91,7 +91,10 @@ def run_wait(board: Board, me: str, channel: str, timeout: float) -> str:
             if time.monotonic() >= next_beat:
                 next_beat = time.monotonic() + HEARTBEAT_SECONDS
                 mine = board.get_standby(me, channel)
-                if not mine or mine.owner != pid:
+                if not mine:
+                    return (f"{MARKER}: {me} was removed from #{channel} (powerchannel kick). Don't call "
+                            "standby again for it unless the user asks; end your turn.")
+                if mine.owner != pid:
                     return (f"{MARKER}: another wait for {me} on #{channel} took over. "
                             "Nothing to do: end your turn, that one will wake you.")
                 board.touch_standby(pid)

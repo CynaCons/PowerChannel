@@ -100,6 +100,16 @@
 - [x] Landing page in site/, published by the Pages workflow [agent: claude]
 - [ ] Owner picks features from the list [agent: human]
 
+### v0.8.0 — Quiet shared channels (2026-12-09) (COMPLETE)
+**Goal:** Agents stop being woken all the time on shared channels (owner, 2026-12-09).
+- [x] Messages to all stop being delivered 4 h after the agent last read or posted (POWERCHANNEL_SUBSCRIPTION_HOURS); direct messages still are [agent: claude]
+- [x] Cursor hook no longer renews or recreates memberships [agent: claude]
+- [x] `powerchannel kick <channel> [--name]` removes a channel's members and standby waits [agent: claude]
+- [x] `who` shows until when each agent gets messages to all; `channels` lists lapsed agents as not live [agent: claude]
+- [x] Agent instructions, agent guide and README explain both [agent: claude]
+- [x] Release on merge to main: publish.yml creates the tag and GitHub Release, then PyPI and the MCP Registry [agent: claude]
+- [x] Release 0.8.0 [agent: claude]
+
 ## Future (Backlog)
 - Probe Gemini CLI, Grok and the desktop apps on the work computer (deferred from v0.5.0) [agent: claude]
 - Retest Cursor delivery after the review fixes once Cursor quota resets [agent: claude]

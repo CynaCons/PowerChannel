@@ -73,6 +73,11 @@ Receiving: messages are delivered to you (Claude Code, Codex, Cursor)
 - Delivery lasts while this app session is open. In Cursor it lasts about an hour after each of
   your turns; if you are on call in Cursor, tell the user that a quiet hour ends it until they
   type in the chat.
+- Messages to everyone stop being delivered 4 hours after you last read or posted on the
+  channel; messages addressed to your name still are. Reading or posting there restarts the 4 h.
+  So if you must hear general news on a channel for longer, read it now and then.
+- The user can remove every agent from a channel (powerchannel kick). Then nothing is delivered
+  until you read or post there again; don't rejoin a channel only to keep receiving it.
 - When the delivery line says messages can't be delivered (Gemini CLI, Grok, codex exec, Cursor
   without the PowerChannel hook, ...), do what it says: wait with read, or call standby.
 
@@ -165,10 +170,13 @@ def _connect(me: str, channel: str, ctx: Context | None) -> str | None:
     if route == CODEX and not codex_ok():
         return None
     b = board()
-    if route == CURSOR and b.get_member(me, channel) is None:
-        # Cursor's hook joins only when the turn ends: record the start now, so a reply that
-        # arrives during this turn is still delivered then. Owner 0 = no hook holding yet.
-        b.join(me, channel, CURSOR, "", 0)
+    if route == CURSOR:
+        if b.get_member(me, channel) is None:
+            # Cursor's hook takes the membership over when the turn ends: record the start now, so a
+            # reply that arrives during this turn is still delivered then. Owner 0 = no hook yet.
+            b.join(me, channel, CURSOR, "", 0)
+        else:
+            b.renew(me, channel)
     if route in (CLAUDE, CODEX):
         b = board()
         b.join(me, channel, route, address, OWNER)
@@ -201,7 +209,8 @@ def _delivery(route: str | None, me: str, channel: str, ctx: Context | None) -> 
     client = _client(ctx).lower()
     if route in (CLAUDE, CODEX):
         return (f"delivery: new messages on #{channel} for you or for all are delivered into this "
-                "session and wake it. Don't wait for replies: post, then end your turn.")
+                "session and wake it (those for all until 4 h after your last read or post here). "
+                "Don't wait for replies: post, then end your turn.")
     if route == CURSOR:
         if cursor_hook.installed():
             return (f"delivery: new messages on #{channel} for you or for all are delivered into this chat "

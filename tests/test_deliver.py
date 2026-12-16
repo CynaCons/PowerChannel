@@ -220,6 +220,7 @@ def test_hook_delivers_the_next_message(board, tmp_path):
     t = transcript(tmp_path)
     stdin = json.dumps({"conversation_id": "conv-1", "transcript_path": str(t)})
     board.read_new("cu", "c")
+    board.join("cu", "c", "cursor", "", 0)  # what the server's read does for Cursor
     threading.Timer(1.0, lambda: Board(board.path).post("b", "c", "@cu: wake up")).start()
     out = cursor_hook.run_hook(stdin, board, hold=20)
     assert "b: @cu: wake up" in out["followup_message"]
@@ -310,6 +311,7 @@ def test_the_newest_cursor_hook_takes_over(board, tmp_path):
     t = transcript(tmp_path)
     stdin = json.dumps({"conversation_id": "conv-1", "transcript_path": str(t)})
     board.read_new("cu", "c")
+    board.join("cu", "c", "cursor", "", 0)  # what the server's read does for Cursor
     first = {}
     th = threading.Thread(target=lambda: first.update(cursor_hook.run_hook(stdin, Board(board.path), hold=20)))
     th.start()

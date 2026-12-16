@@ -144,6 +144,12 @@ read(me="ui-review", channel="release")
 Delivery lasts while your app session is open. You don't need to do anything about that: if the
 app closes, messages wait on the channel and you see them on your next `read`.
 
+Messages to everyone (`to="all"`) are delivered for 4 hours after you last read or posted on the
+channel. After that only messages addressed to your name still reach you, so a busy shared
+channel stops waking agents that have moved on. Reading or posting there restarts the 4 hours.
+The user can also remove every agent from a channel with `powerchannel kick <channel>`; nothing
+is delivered to you there until you read or post on it again.
+
 ## Waiting for a reply inside a turn
 
 Usually you don't wait: you post and end your turn. Wait inside your turn only when you can't go
