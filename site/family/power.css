@@ -1,6 +1,6 @@
 /* Power tools: the shared site system.
-   One copy of this folder (site/family/) lives in each of the seven Power tools
-   repos and the copies are identical. Change it in one, copy it to all seven.
+   One copy of this folder (site/family/) lives in each of the eight Power tools
+   repos and the copies are identical. Change it in one, copy it to all eight.
 
    Palette: PowerScroll src/diagram/tokens.ts (TINT, INK, RULE) and the family
    diagram. Each tool adds one hue, set by <html data-tool="…">, used for its
@@ -47,6 +47,7 @@
   --hue-channel: #966400;  --hue-channel-d: #e0b04a;
   --hue-roadmap: #be3468;  --hue-roadmap-d: #f17ca7;
   --hue-consensus: #62700f; --hue-consensus-d: #b8c95a;
+  --hue-git: #1553c9;      --hue-git-d: #7ec6ff;
 
   --tool: var(--ink);
 
@@ -70,6 +71,7 @@
 :root[data-tool='channel'] { --tool: var(--hue-channel); }
 :root[data-tool='roadmap'] { --tool: var(--hue-roadmap); }
 :root[data-tool='consensus'] { --tool: var(--hue-consensus); }
+:root[data-tool='git'] { --tool: var(--hue-git); }
 
 /* Dark: by the system, unless the visitor picked a theme (data-theme). */
 @media (prefers-color-scheme: dark) {
@@ -79,7 +81,7 @@
     --code-bg: #0b0e0f; --code-ink: #dfe6e4; --code-dim: #7c8987;
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -26px rgba(0, 0, 0, 0.8);
     --hue-scroll: var(--hue-scroll-d); --hue-board: var(--hue-board-d); --hue-spawn: var(--hue-spawn-d);
-    --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d);
+    --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d); --hue-git: var(--hue-git-d);
     color-scheme: dark;
   }
 }
@@ -89,7 +91,7 @@
   --code-bg: #0b0e0f; --code-ink: #dfe6e4; --code-dim: #7c8987;
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -26px rgba(0, 0, 0, 0.8);
   --hue-scroll: var(--hue-scroll-d); --hue-board: var(--hue-board-d); --hue-spawn: var(--hue-spawn-d);
-  --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d);
+  --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d); --hue-git: var(--hue-git-d);
   color-scheme: dark;
 }
 
@@ -149,6 +151,7 @@ kbd {
 .pt-mark[data-m='channel'] { --mark: var(--hue-channel); }
 .pt-mark[data-m='roadmap'] { --mark: var(--hue-roadmap); }
 .pt-mark[data-m='consensus'] { --mark: var(--hue-consensus); }
+.pt-mark[data-m='git'] { --mark: var(--hue-git); }
 .pt-mark-sm { width: 16px; height: 16px; border-radius: 4px; }
 
 /* ---------- Family bar (rendered by power.js) ---------- */

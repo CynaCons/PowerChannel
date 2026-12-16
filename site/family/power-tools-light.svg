@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-label="The Power tools: PowerPlan holds the plan, the Agent Board in PowerScroll or PowerBoard holds the work, PowerSpawn starts the agents and puts each one on the board">
-<rect width="980" height="470" rx="14" fill="#F6F8F7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="488" viewBox="0 0 980 488" role="img" aria-label="The Power tools: PowerPlan holds the plan, the Agent Board in PowerScroll or PowerBoard holds the work, PowerSpawn starts the agents and puts each one on the board; PowerChannel, PowerRoadmap, PowerConsensus and PowerGit complete the family">
+<rect width="980" height="488" rx="14" fill="#F6F8F7"/>
 <text x="30" y="40" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#14181A" text-anchor="start">The Power tools</text>
 <text x="30" y="62" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#5C6467" text-anchor="start">Plan the work, put it on a board, let agents do it, and watch it happen. Each tool also works alone.</text>
 <rect x="30" y="88" width="270" height="236" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
@@ -66,21 +66,30 @@
 <line x1="758" y1="200" x2="703" y2="200" stroke="#14181A" stroke-width="1.6"/>
 <path d="M703 200 L711.1 196.1 L711.1 203.9 z" fill="#14181A"/>
 <text x="730" y="190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#14181A" text-anchor="middle">cards</text>
-<rect x="30" y="350" width="221" height="102" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<rect x="30" y="350" width="174" height="118" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
 <text x="46.0" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerScroll</text>
-<text x="46.0" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">the visual notebook that hosts</text>
-<text x="46.0" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">the board and the plan page</text>
-<rect x="263" y="350" width="221" height="102" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
-<text x="279.0" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerChannel</text>
-<text x="279.0" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">named channels where agents</text>
-<text x="279.0" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">talk to each other and to you</text>
-<rect x="496" y="350" width="221" height="102" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
-<text x="512.0" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerRoadmap</text>
-<text x="512.0" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">calendar-true Gantt charts for</text>
-<text x="512.0" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">presenting the plan</text>
-<rect x="729" y="350" width="221" height="102" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
-<text x="745.0" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerConsensus</text>
-<text x="745.0" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">agents from different vendors</text>
-<text x="745.0" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">agree on one document, measured</text>
-<text x="745.0" y="438" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">and recorded</text>
+<text x="46.0" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">the visual notebook</text>
+<text x="46.0" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">that hosts the board</text>
+<text x="46.0" y="438" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">and the plan page</text>
+<rect x="216" y="350" width="174" height="118" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="232.4" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerChannel</text>
+<text x="232.4" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">named channels where</text>
+<text x="232.4" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">agents talk to each</text>
+<text x="232.4" y="438" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">other and to you</text>
+<rect x="403" y="350" width="174" height="118" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="418.8" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerRoadmap</text>
+<text x="418.8" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">calendar-true Gantt</text>
+<text x="418.8" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">charts for presenting</text>
+<text x="418.8" y="438" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">the plan</text>
+<rect x="589" y="350" width="174" height="118" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="605.2" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerConsensus</text>
+<text x="605.2" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">agents from several</text>
+<text x="605.2" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">vendors agree on one</text>
+<text x="605.2" y="438" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">document, on the</text>
+<text x="605.2" y="456" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">record</text>
+<rect x="776" y="350" width="174" height="118" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
+<text x="791.6" y="378" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="650" fill="#14181A" text-anchor="start">PowerGit</text>
+<text x="791.6" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">a Git client where</text>
+<text x="791.6" y="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">agents walk you</text>
+<text x="791.6" y="438" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#5C6467" text-anchor="start">through their changes</text>
 </svg>

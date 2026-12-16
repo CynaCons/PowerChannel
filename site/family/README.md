@@ -1,9 +1,9 @@
 # Power tools site system
 
-This folder is shared by the seven Power tools sites (PowerPlan, PowerBoard,
-PowerSpawn, PowerChannel, PowerScroll, PowerRoadmap, PowerConsensus). Every repository has an
-identical copy at `site/family/`. **Change it in one repository, then copy the
-folder to the other six**, so the family stays one family.
+This folder is shared by the eight Power tools sites (PowerPlan, PowerBoard,
+PowerSpawn, PowerChannel, PowerScroll, PowerRoadmap, PowerConsensus, PowerGit). Every repository has an
+identical copy at `site/family/` (PowerGit, whose site is a Vite app: `website/public/family/`). **Change it in one repository, then copy the
+folder to the other seven**, so the family stays one family.
 
 | File | What it does |
 |---|---|
@@ -13,7 +13,7 @@ folder to the other six**, so the family stays one family.
 | `marks/*.svg` | One favicon per tool |
 | `power-tools-*.svg` | The family diagram (light and dark) |
 
-A page opts in with `<html data-tool="plan|board|spawn|channel|scroll|roadmap|consensus">`,
+A page opts in with `<html data-tool="plan|board|spawn|channel|scroll|roadmap|consensus|git">`,
 links `family/power.css` and `family/power.js`, and places
 `<div data-pt-familybar></div>` at the top and `<div data-pt-family="family/"></div>`
 before the footer. The tool's hue then colours its mark, kickers, links and the
