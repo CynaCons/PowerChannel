@@ -1,5 +1,5 @@
-/* Power tools: shared site behaviour. Identical in all seven repos (site/family/).
-   - the family bar (links across the seven tools) and the theme switch
+/* Power tools: shared site behaviour. Identical in all eight repos (site/family/).
+   - the family bar (links across the eight tools) and the theme switch
    - the "Part of the Power tools" section, wherever a page has <div data-pt-family>
    - copy buttons ([data-copy] next to a <code>)
    - marks: <span class="pt-mark" data-m="plan"></span> gets its glyph */
@@ -20,7 +20,9 @@
     { id: 'roadmap', name: 'PowerRoadmap', url: 'https://cynacons.github.io/powerroadmap/',
       line: 'Calendar-true Gantt charts you can actually present.' },
     { id: 'consensus', name: 'PowerConsensus', url: 'https://cynacons.github.io/PowerConsensus/',
-      line: 'Agents from different vendors agree on one document, measured and on the record.' }
+      line: 'Agents from different vendors agree on one document, measured and on the record.' },
+    { id: 'git', name: 'PowerGit', url: 'https://cynacons.github.io/PowerGit/',
+      line: 'A desktop git client where your coding agents bring their work for your review.' }
   ];
 
   var G = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -31,7 +33,8 @@
     channel: '<path ' + G + ' d="M4 6.5h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-3 2.5v-2.5H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" transform="translate(1 -1)"/><path ' + G + ' d="M17.5 10h1.5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v2.2L15.5 18H12a2 2 0 0 1-2-1.6"/>',
     scroll: '<rect x="4" y="4.5" width="7" height="15" rx="1.6" ' + G + '/><rect x="13.5" y="4.5" width="6.5" height="10" rx="1.6" ' + G + '/><path ' + G + ' d="M6.5 8.5h2M6.5 12h2"/>',
     roadmap: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M3.5 5.5h8M8 11h7"/><path fill="currentColor" d="M18.5 13.2l4.3 4.3-4.3 4.3-4.3-4.3z"/>',
-    consensus: '<circle cx="6" cy="6" r="1.9" fill="currentColor"/><circle cx="6" cy="12" r="1.9" fill="currentColor"/><circle cx="6" cy="18" r="1.9" fill="currentColor"/><path ' + G + ' d="M8.5 7.5l7.3 4M8.6 12h7M8.5 16.5l7.3-4"/><circle cx="18" cy="12" r="2.4" fill="currentColor"/>'
+    consensus: '<circle cx="6" cy="6" r="1.9" fill="currentColor"/><circle cx="6" cy="12" r="1.9" fill="currentColor"/><circle cx="6" cy="18" r="1.9" fill="currentColor"/><path ' + G + ' d="M8.5 7.5l7.3 4M8.6 12h7M8.5 16.5l7.3-4"/><circle cx="18" cy="12" r="2.4" fill="currentColor"/>',
+    git: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M5.2 5.2c4.5 0 5.3 3 6.8 6.8s2.3 6.8 6.8 6.8M5.2 18.8c4.5 0 5.3-3 6.8-6.8s2.3-6.8 6.8-6.8"/>'
   };
   function markSvg(id) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (GLYPHS[id] || '') + '</svg>';
@@ -84,7 +87,10 @@
       '<nav aria-label="Power tools"><ul>';
     TOOLS.forEach(function (t) {
       html += '<li><a href="' + t.url + '"' + (t.id === current ? ' aria-current="page"' : '') + '>' +
-        '<span class="pt-mark pt-mark-sm" data-m="' + t.id + '">' + markSvg(t.id) + '</span>' + esc(t.name) + '</a></li>';
+        '<span class="pt-mark pt-mark-sm" data-m="' + t.id + '">' + markSvg(t.id) + '</span>' +
+        // Eight tools fit one row only as short names under the "Power tools" label;
+        // screen readers still hear the full name.
+        '<span class="pt-visually-hidden">Power</span>' + esc(t.name.replace(/^Power/, '')) + '</a></li>';
     });
     html += '</ul></nav></div>';
     host.className = 'pt-familybar';
@@ -98,8 +104,8 @@
     var html = '<div class="pt-wrap"><div class="pt-section-head">' +
       '<p class="pt-kicker">The Power tools</p>' +
       '<h2 class="pt-display">Plan it, put it on a board, let agents do it.</h2>' +
-      '<p class="pt-lede">Seven small, local-first tools for working with AI agents. Each works on its own; ' +
-      'together they cover the plan, the work, the agents, the conversation and the agreement.</p></div>' +
+      '<p class="pt-lede">Eight small, local-first tools for working with AI agents. Each works on its own; ' +
+      'together they cover the plan, the work, the agents, the conversation, the agreement and the review.</p></div>' +
       '<div class="pt-family-grid">';
     TOOLS.forEach(function (t) {
       var here = t.id === current;
@@ -110,8 +116,8 @@
         '<span class="d">' + esc(t.line) + '</span></a>';
     });
     html += '</div><figure class="pt-family-diagram" style="margin:28px 0 0">' +
-      '<img class="pt-light-only" loading="lazy" width="980" height="470" src="' + base + 'power-tools-light.svg" alt="How the Power tools fit together: PowerPlan holds the plan and kicks it off onto the Agent Board in PowerScroll or PowerBoard; PowerSpawn starts the agents and puts each one on the board; ticks flow back into the plan; PowerConsensus has several agents agree on one document and records the run.">' +
-      '<img class="pt-dark-only" loading="lazy" width="980" height="470" src="' + base + 'power-tools-dark.svg" alt="">' +
+      '<img class="pt-light-only" loading="lazy" width="980" height="488" src="' + base + 'power-tools-light.svg" alt="How the Power tools fit together: PowerPlan holds the plan and kicks it off onto the Agent Board in PowerScroll or PowerBoard; PowerSpawn starts the agents and puts each one on the board; ticks flow back into the plan; PowerConsensus has several agents agree on one document and records the run; PowerGit is where you review what the agents changed.">' +
+      '<img class="pt-dark-only" loading="lazy" width="980" height="488" src="' + base + 'power-tools-dark.svg" alt="">' +
       '</figure></div>';
     host.className = 'pt-family';
     host.innerHTML = html;
