@@ -34,6 +34,10 @@ brief; the same rules apply.
 
 ## Part 2: working on this repository
 
+**If you add a user interface**, build it to the [Power tools app
+template](https://github.com/CynaCons/PowerScroll/blob/main/docs/APP.md), the one shared spec for every Power tools app. This
+repository has no app UI today.
+
 - Package: `powerchannel/` (`server.py` MCP tools, `store.py` the shared SQLite file,
   `deliver.py` / `wake.py` delivery into each app, `cli.py` the `powerchannel` command,
   `cursor_hook.py`). Tests in `tests/`; delivery experiments in `probes/`.
