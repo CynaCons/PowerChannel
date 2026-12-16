@@ -1,33 +1,33 @@
 name: Publish
 
-# Merging a version bump to main IS the release:
+# Three ways in, one release:
 #
-# - push to main: when powerchannel/__init__.py names a version that has no tag yet, this
-#   workflow creates the v<version> tag and GitHub Release on the merged commit, then
-#   publishes to PyPI and the MCP Registry. Nothing needs a machine that can push tags.
-# - push of a v* tag: the original path, kept so a tag pushed by hand still publishes.
-# - workflow_dispatch: with registry_only (the default), publish only server.json to the MCP
-#   Registry, for example after a registry-side failure. Without it, release `ref` like a merge.
+# - push to main: when powerchannel/__init__.py names a version that has no tag yet, the
+#   merge IS the release. The tag and GitHub Release are created here, on
+#   GitHub's side, so releasing needs no machine that can push tags.
+# - workflow_dispatch: release a given ref, for a version that merged but was
+#   never tagged. Pass make_latest=false when backfilling an older version.
+# - push of a v* tag: the original path, kept so a tag pushed by hand still
+#   publishes.
 #
-# PyPI uses trusted publishing (no token): the pypi.org project lists this repository, this
-# workflow file (keep its name: publish.yml) and the "pypi" environment. The MCP Registry
-# uses GitHub OIDC.
-
+# PyPI uses trusted publishing (no token), then server.json goes to the MCP
+# Registry. Keep this file's name, and the "pypi" environment: the PyPI
+# trusted publisher is tied to them.
 on:
   push:
     branches: [main]
-    paths-ignore: ["site/**"]
+    paths-ignore: ["site/**", "docs/**", "*.md"]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
-      registry_only:
-        description: "Only publish server.json to the MCP Registry"
+      ref:
+        description: "Commit SHA or branch to release (powerchannel/__init__.py names the version)"
+        required: true
+        default: main
+      make_latest:
+        description: "Mark this release as Latest"
         type: boolean
         default: true
-      ref:
-        description: "Commit SHA or branch to release (when not registry_only)"
-        required: false
-        default: main
 
 concurrency:
   group: publish
@@ -35,7 +35,6 @@ concurrency:
 
 jobs:
   release:
-    if: github.event_name != 'workflow_dispatch' || !inputs.registry_only
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -52,11 +51,14 @@ jobs:
 
       - name: Work out the version and whether it is already released
         id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION=$(python3 -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('powerchannel/__init__.py').read()).group(1))")
-          SRV=$(python3 -c "import json; d=json.load(open('server.json')); print(d['version'], d['packages'][0]['version'])")
+          VERSION=$(sed -n 's/^__version__ = "\([^"]*\)".*/\1/p' powerchannel/__init__.py)
+          if [ -z "$VERSION" ]; then echo "no __version__ in powerchannel/__init__.py" >&2; exit 1; fi
+          SRV=$(python3 -c "import json;d=json.load(open('server.json'));print(d['version'], d['packages'][0]['version'])")
           if [ "$SRV" != "$VERSION $VERSION" ]; then
-            echo "server.json versions ($SRV) do not match __init__.py $VERSION" >&2; exit 1
+            echo "server.json versions ($SRV) do not match powerchannel/__init__.py $VERSION" >&2; exit 1
           fi
           TAG="v$VERSION"
           SHA=$(git rev-parse HEAD)
@@ -64,40 +66,50 @@ jobs:
             if [ "${{ github.ref_name }}" != "$TAG" ]; then
               echo "tag ${{ github.ref_name }} does not match __version__ $VERSION" >&2; exit 1
             fi
-            SKIP=false
-          elif git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
-            SKIP=true  # this version is out already: an ordinary merge
+            SKIP=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && echo true || echo false)
           else
-            SKIP=false
+            # Never move a tag that published: an existing tag means this
+            # version is out, and the merge is an ordinary merge.
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then SKIP=true; else SKIP=false; fi
           fi
+          LATEST=true
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.make_latest }}" != "true" ]; then LATEST=false; fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
-          echo "version $VERSION, tag $TAG at $SHA, already released: $SKIP"
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "version $VERSION, tag $TAG at $SHA, already released: $SKIP, latest: $LATEST"
 
       - uses: actions/setup-python@v5
         if: steps.v.outputs.skip != 'true'
         with:
-          python-version: "3.13"
+          python-version: "3.12"
+
+      - name: Install
+        if: steps.v.outputs.skip != 'true'
+        run: pip install -e ".[dev]" build
 
       - name: Test
         if: steps.v.outputs.skip != 'true'
-        run: |
-          pip install -e ".[dev]" build
-          python -m pytest -q
+        run: python -m pytest -q
 
       - name: Build
         if: steps.v.outputs.skip != 'true'
         run: python -m build
 
-      - name: Create the tag and GitHub Release
+      - name: Create GitHub Release
         if: steps.v.outputs.skip != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.v.outputs.tag }}
           target_commitish: ${{ steps.v.outputs.sha }}
+          make_latest: ${{ steps.v.outputs.latest }}
           files: dist/*
           generate_release_notes: true
+          body: |
+            ## PowerChannel ${{ steps.v.outputs.tag }}
+
+            Install: `uvx powerchannel` (PyPI), or `pip install` the wheel attached below.
 
       - name: Keep the built package for PyPI
         if: steps.v.outputs.skip != 'true'
@@ -108,41 +120,37 @@ jobs:
 
   pypi:
     needs: release
-    if: needs.release.outputs.skip == 'false'
+    if: needs.release.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
       id-token: write
+      contents: read
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@release/v1
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
 
-  mcp-registry:
-    needs: [release, pypi]
-    # after a release that reached PyPI, or alone when dispatched with registry_only
-    if: always() && (needs.pypi.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.registry_only))
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.release.outputs.sha || github.sha }}
+      - name: Wait for PyPI to serve the new README
+        run: sleep 45
+
       - name: Install mcp-publisher
         run: |
-          curl -sfL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.13/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
-      - name: Wait for the PyPI release to be visible
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" \
+            | tar xz mcp-publisher
+
+      - name: Publish to MCP Registry
         run: |
-          version=$(python3 -c "import json; print(json.load(open('server.json'))['packages'][0]['version'])")
-          for i in $(seq 1 30); do
-            curl -sf "https://pypi.org/pypi/powerchannel/$version/json" > /dev/null && exit 0
-            sleep 10
-          done
-          echo "powerchannel $version not on PyPI after 5 minutes" && exit 1
-      - run: ./mcp-publisher login github-oidc
-      - run: ./mcp-publisher publish
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+

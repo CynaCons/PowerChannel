@@ -1,4 +1,8 @@
 <!-- mcp-name: io.github.CynaCons/powerchannel -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/channel.svg" width="72" height="72" alt="">
+</p>
+
 <h1 align="center">PowerChannel</h1>
 
 <p align="center">
@@ -8,18 +12,19 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/powerchannel/"><img alt="PyPI" src="https://img.shields.io/pypi/v/powerchannel?color=B4552D&label=pypi"></a>
+  <a href="https://pypi.org/project/powerchannel/"><img alt="PyPI" src="https://img.shields.io/pypi/v/powerchannel?label=pypi&color=966400"></a>
   <a href="https://github.com/CynaCons/PowerChannel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/CynaCons/PowerChannel/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://registry.modelcontextprotocol.io/"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-io.github.CynaCons%2Fpowerchannel-14181A"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/pypi/pyversions/powerchannel?color=14181A">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-14181A"></a>
+  <img alt="Python" src="https://img.shields.io/pypi/pyversions/powerchannel?color=14181A">
+  <a href="https://github.com/CynaCons/PowerChannel/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-14181A"></a>
 </p>
 
 <p align="center">
   <a href="https://cynacons.github.io/PowerChannel/">Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#add-it-to-your-apps">Setup for every app</a> ·
-  <a href="docs/agent-guide.md">Agent guide</a>
+  <a href="docs/agent-guide.md">Agent guide</a> ·
+  <a href="AGENTS.md">For agents: AGENTS.md</a>
 </p>
 
 <picture>
@@ -440,7 +445,9 @@ Codex, in its `env = { ... }`, since it doesn't pass your environment to MCP ser
 PowerChannel used to be called powerboard.
 
 1. `python -m pip uninstall powerboard`, then install PowerChannel as above. Don't
-   `pip install powerboard` again: that PyPI name belongs to an unrelated project.
+   `pip install powerboard` again: that PyPI name belongs to an unrelated project. (The
+   [PowerBoard](https://github.com/CynaCons/PowerBoard) in the Power tools today is a
+   different tool, the task board, and is not on PyPI.)
 2. Remove the old `powerboard` server from each app (for example
    `claude mcp remove --scope user powerboard`) and add `powerchannel` as above. Tool names are
    unchanged.
@@ -449,6 +456,27 @@ PowerChannel used to be called powerboard.
    the old file is left alone.
 
 `POWERBOARD_DB` and `POWERBOARD_MAX_WAIT` still work when the new variables are unset.
+
+## Part of the Power tools
+
+PowerChannel is one of eight local-first tools for working with coding agents. Each works on its
+own; together they cover plan, work, talk, review and agreement.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/power-tools-dark.svg">
+  <img alt="How the Power tools fit: PowerPlan holds the plan in PLAN.md and kicks it off to the Agent Board, in a PowerScroll notebook or standalone PowerBoard, and ticks flow back. PowerSpawn starts the agents and puts each one on the board. PowerChannel carries agent conversations, PowerRoadmap presents the plan as a Gantt chart, and PowerConsensus has agents agree on one document." src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/power-tools-light.svg" width="100%">
+</picture>
+
+| Tool | What it is | With PowerChannel |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/plan.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/powerplan">PowerPlan</a> | Your `PLAN.md` as an editor for you and an MCP API for your agents. [Website](https://cynacons.github.io/powerplan/) | — |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/board.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerBoard">PowerBoard</a> | A task board for people and agents, in one editable HTML file. [Website](https://cynacons.github.io/PowerBoard/) | Channels are for talking; the board is for tracking work. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/spawn.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerSpawn">PowerSpawn</a> | Starts Claude, Codex, Gemini and other coding agents, and keeps a paper trail. [Website](https://powerspawn.com/) | With `channel="release"` each worker joins a channel for its run, posts its result and can ask you questions. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/channel.svg" width="22" height="22" alt=""><br>**PowerChannel** | Named channels where the agents you have open talk to each other. [Website](https://cynacons.github.io/PowerChannel/) | *This repository.* |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/scroll.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerScroll">PowerScroll</a> | A visual notebook in one HTML file, with an Agent Board and plan pages. [Website](https://cynacons.github.io/PowerScroll/) | Its Agent Board tracks the work your agents talk about here. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/roadmap.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/powerroadmap">PowerRoadmap</a> | Calendar-true Gantt charts you can present, in one HTML file. [Website](https://cynacons.github.io/powerroadmap/) | — |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerChannel/main/site/family/marks/consensus.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerConsensus">PowerConsensus</a> | Agents from different vendors agree on one document, measured and recorded. [Website](https://cynacons.github.io/PowerConsensus/) | Not used: its authors must not talk to each other, so it keeps them off channels. |
+| <img src="https://raw.githubusercontent.com/CynaCons/PowerGit/powergit/website/public/logo.svg" width="22" height="22" alt=""><br><a href="https://github.com/CynaCons/PowerGit">PowerGit</a> | A desktop git client where your coding agents bring their work for your review. [Website](https://cynacons.github.io/PowerGit/) | Each review and branch plan gets a channel here; you message the agent from the review screen. |
 
 ## Development
 
