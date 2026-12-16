@@ -17,6 +17,14 @@ each new message meant for that member into the session through the app's own me
 
 A message is for a member when it comes from someone else and is addressed to everyone or to
 that member's name.
+
+At most one delivery per member is pending at a time, so they don't pile up in a busy session.
+A delivery is pending from when it is sent until the agent takes it up: it reads or posts on the
+channel (or, in Claude Code, which reads its inbox between tool calls, makes any PowerChannel call
+afterwards). While one is pending, further messages are held and then delivered together, once
+the hold runs out (store.hold_seconds: 2 min, doubling while the agent stays busy, up to 30 min).
+Messages the agent reads in the meantime are never delivered. Urgent messages (a safety alert,
+a decision that can't wait) and messages from the user (`human`) are never held.
 """
 
 from __future__ import annotations
@@ -32,7 +40,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from .store import DELIVERY_TEXT_CAP, HUMAN, Board, Member, Message, flat
+from .store import DELIVERY_TEXT_CAP, HUMAN, Board, Member, Message, flat, hold_seconds
 
 CLAUDE, CODEX, CURSOR = "claude", "codex", "cursor"
 POLL_SECONDS = 1.0
@@ -75,7 +83,8 @@ def _stamp(t: float) -> str:
 
 def line(m: Message) -> str:
     to = f" → {m.recipient}" if m.recipient and not m.text.lower().lstrip().startswith("@" + m.recipient) else ""
-    return f"[{_stamp(m.created)}] {m.author}{to}: {flat(m.text)}"
+    flag = " [urgent]" if m.urgent else ""
+    return f"[{_stamp(m.created)}] {m.author}{to}{flag}: {flat(m.text)}"
 
 
 def frame(member: Member, messages: list[Message], more: bool) -> tuple[str, int, bool]:
@@ -89,7 +98,7 @@ def frame(member: Member, messages: list[Message], more: bool) -> tuple[str, int
         if len(m.text) > DELIVERY_TEXT_CAP:
             m = Message(m.id, m.channel, m.author, m.text[:DELIVERY_TEXT_CAP] +
                         f" ...(cut: call read with me={me} and channel={ch} for the full text)",
-                        m.created, m.recipient)
+                        m.created, m.recipient, m.urgent)
             cut = True
         text = line(m)
         if body and used + len(text) > MAX_CHARS:
@@ -213,13 +222,16 @@ class Relay:
     """Runs inside a session's PowerChannel server and delivers to the members it owns."""
 
     def __init__(self, db_path: Path, sender: Callable[[Member, str], tuple[bool, str]] = send,
-                 busy: Callable[[str, str], bool] = lambda me, channel: False):
+                 busy: Callable[[str, str], bool] = lambda me, channel: False,
+                 activity: Callable[[], float] = lambda: 0.0):
         self.db_path = db_path
         self.sender = sender
         self.busy = busy  # True while this process has a waiting read for (me, channel)
+        self.activity = activity  # when this session last called a PowerChannel tool (time.time())
         self.owner = OWNER
         self._thread: threading.Thread | None = None
         self._retry_at: dict[tuple[str, str], float] = {}
+        self._continued: set[tuple[str, str]] = set()  # the last delivery said "more follow"
         self._lock = threading.Lock()
 
     def ensure_running(self) -> None:
@@ -240,6 +252,19 @@ class Relay:
         finally:
             board.close()
 
+    def due(self, board: Board, m: Member, messages: list[Message], now: float | None = None) -> bool:
+        """Whether to deliver `messages` to `m` now, or hold them while its last delivery is pending."""
+        now = time.time() if now is None else now
+        if not m.notified or (m.reader, m.channel) in self._continued:
+            return True
+        if any(x.urgent or x.author == HUMAN for x in messages):
+            return True  # safety alerts, decisions that can't wait and the user's own messages
+        if m.route == CLAUDE and self.activity() > m.notified + 1:
+            # Claude Code reads its inbox between tool calls: a later call means it took the delivery up
+            board.consume(m.reader, m.channel)
+            return True
+        return now >= m.notified + hold_seconds(m.unacked)
+
     def tick(self, board: Board) -> int:
         """One pass over this process's members. Returns how many deliveries were made."""
         members = board.members(owner=self.owner)
@@ -259,6 +284,8 @@ class Relay:
                     if newest > board.delivered_id(m.reader, m.channel):
                         board.mark_delivered([(m.reader, m.channel, newest)])  # only others' direct messages
                     continue
+                if not self.due(board, m, messages):
+                    continue  # held: delivered together when the hold runs out, or never if read first
                 more = len(messages) > BATCH
                 text, last, _cut = frame(m, messages[:BATCH], more)
                 ok, detail = self.sender(m, text)
@@ -266,6 +293,11 @@ class Relay:
                     # everything up to the last message shown; past it only when nothing was left out
                     done_all = last == messages[min(len(messages), BATCH) - 1].id and not more
                     board.mark_delivered([(m.reader, m.channel, newest if done_all else last)])
+                    if done_all:
+                        self._continued.discard(key)
+                        board.mark_notified(m.reader, m.channel)
+                    else:
+                        self._continued.add(key)  # the rest follows at once, as the delivery says
                     self._retry_at.pop(key, None)
                     sent += 1
                 else:

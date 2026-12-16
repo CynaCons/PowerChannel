@@ -13,7 +13,7 @@ from .store import HUMAN, Board, BoardError, flat
 
 def _line(m) -> str:
     to = f" → {m.recipient}" if m.recipient and not m.text.lower().lstrip().startswith("@" + m.recipient) else ""
-    return f"[{time.strftime('%m-%d %H:%M', time.localtime(m.created))}] {m.author}{to}: {flat(m.text)}"
+    return f"[{time.strftime('%m-%d %H:%M', time.localtime(m.created))}] {m.author}{to}{' [urgent]' if getattr(m, 'urgent', False) else ''}: {flat(m.text)}"
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -28,6 +28,8 @@ def main(argv: list[str] | None = None) -> None:
     post.add_argument("channel")
     post.add_argument("message")
     post.add_argument("--to", help='one agent name, or "all" (default: a leading @name, else all)')
+    post.add_argument("--urgent", action="store_true",
+                      help="mark it urgent (messages from human are never held back anyway)")
     sub.add_parser("where", help="print the database location")
     wait = sub.add_parser("wait", help="wait for the next message to an agent, print it and exit "
                                        "(the background command the standby tool gives an agent)")
@@ -122,7 +124,7 @@ def main(argv: list[str] | None = None) -> None:
                 print(f"#{c['channel']} ({c['messages']} msgs) active: {', '.join(c['active']) or '-'}{live}{standby}")
                 print(f"   last {_line(c['last'])}")
         elif args.cmd == "post":
-            m = board.post(HUMAN, args.channel, args.message, to=args.to)
+            m = board.post(HUMAN, args.channel, args.message, to=args.to, urgent=args.urgent)
             print(f"posted to #{m.channel} as {HUMAN} (to {m.recipient or 'all'})")
         elif args.cmd == "tail":
             last_id = 0

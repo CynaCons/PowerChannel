@@ -39,6 +39,7 @@ class Message:
     text: str
     created: float
     recipient: str = ""  # "" = everyone on the channel, else the one name it is addressed to
+    urgent: bool = False  # a safety alert or a decision that can't wait: never held back
 
 
 def _data_base() -> Path:
@@ -118,7 +119,8 @@ CREATE TABLE IF NOT EXISTS messages (
     author    TEXT NOT NULL,
     text      TEXT NOT NULL,
     created   REAL NOT NULL,
-    recipient TEXT NOT NULL DEFAULT ''
+    recipient TEXT NOT NULL DEFAULT '',
+    urgent    INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS messages_channel ON messages (channel, id);
 CREATE INDEX IF NOT EXISTS messages_created ON messages (created);
@@ -154,9 +156,35 @@ CREATE TABLE IF NOT EXISTS members (
     delivered INTEGER NOT NULL,  -- newest message delivered (or the start, the newest at join)
     error     TEXT NOT NULL DEFAULT '',  -- the last failed delivery, '' after a success
     renewed   REAL NOT NULL DEFAULT 0,   -- the agent's own last read or post here; messages to all stop subscription_seconds() later
+    notified  REAL NOT NULL DEFAULT 0,   -- when the last delivery not yet taken up was sent (0: none pending)
+    unacked   INTEGER NOT NULL DEFAULT 0, -- deliveries sent since the agent last read or posted here
     PRIMARY KEY (reader, channel)
 );
 """
+
+def batch_seconds() -> float:
+    """How long further messages are held while a delivery is still pending (the agent hasn't
+    read or posted on the channel since): 120 s, or POWERCHANNEL_BATCH_SECONDS. 0 turns holding
+    off, so every message is delivered as soon as it is posted."""
+    raw = os.environ.get("POWERCHANNEL_BATCH_SECONDS", "").strip()
+    try:
+        value = float(raw) if raw else 120.0
+    except ValueError:
+        value = 120.0
+    return max(0.0, value)
+
+
+HOLD_CAP_SECONDS = 1800  # the longest a pending delivery holds the next one back
+
+
+def hold_seconds(unacked: int) -> float:
+    """The hold after the `unacked`-th delivery the agent hasn't taken up: batch_seconds(), doubled
+    for each further one, up to HOLD_CAP_SECONDS. A busy agent gets fewer, bigger deliveries."""
+    base = batch_seconds()
+    if not base or unacked <= 0:
+        return 0.0
+    return max(base, min(HOLD_CAP_SECONDS, base * 2 ** min(unacked - 1, 16)))
+
 
 STANDBY_FRESH_SECONDS = 30  # a standby row whose owner hasn't refreshed it for this long is stale
 STANDBY_KEEP_SECONDS = 24 * 3600  # stale rows are deleted on the next post after this long
@@ -185,6 +213,8 @@ class Member:
     delivered: int
     error: str = ""
     renewed: float = 0.0
+    notified: float = 0.0  # when the delivery the agent hasn't taken up yet was sent (0: none)
+    unacked: int = 0  # deliveries sent since the agent last read or posted on the channel
 
     def expires(self) -> float | None:
         """When messages to everyone stop being delivered unless the agent reads or posts here
@@ -193,7 +223,8 @@ class Member:
         return self.renewed + ttl if ttl else None
 
 
-_MEMBER_COLS = "reader, channel, route, address, owner, joined, updated, delivered, error, renewed"
+_MEMBER_COLS = ("reader, channel, route, address, owner, joined, updated, delivered, error, renewed, "
+                "notified, unacked")
 
 
 @dataclass(frozen=True)
@@ -221,7 +252,10 @@ class Board:
         for table, col, decl in (("messages", "recipient", "TEXT NOT NULL DEFAULT ''"),  # before 0.7
                                  ("seen", "delivered", "INTEGER NOT NULL DEFAULT 0"),
                                  ("members", "error", "TEXT NOT NULL DEFAULT ''"),
-                                 ("members", "renewed", "REAL NOT NULL DEFAULT 0")):  # before 0.8
+                                 ("members", "renewed", "REAL NOT NULL DEFAULT 0"),  # before 0.8
+                                 ("messages", "urgent", "INTEGER NOT NULL DEFAULT 0"),  # before 0.9
+                                 ("members", "notified", "REAL NOT NULL DEFAULT 0"),
+                                 ("members", "unacked", "INTEGER NOT NULL DEFAULT 0")):
             if col not in {r[1] for r in self._db.execute(f"PRAGMA table_info({table})")}:
                 try:
                     self._db.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
@@ -245,9 +279,12 @@ class Board:
 
     # -- posting ---------------------------------------------------------
 
-    def post(self, author: str, channel: str, text: str, to: str | None = None) -> Message:
+    def post(self, author: str, channel: str, text: str, to: str | None = None,
+             urgent: bool = False) -> Message:
         """Post `text`. `to` is one name (direct) or "all"; when it is None, a leading
-        "@name" in the text addresses it, and anything else goes to everyone."""
+        "@name" in the text addresses it, and anything else goes to everyone. An `urgent`
+        message is delivered at once, even to a recipient whose last delivery is still pending.
+        Posting also takes up the author's own pending delivery on the channel."""
         author = clean_name(author, "name")
         channel = clean_name(channel, "channel")
         text = (text or "").strip()
@@ -266,14 +303,16 @@ class Board:
             self._db.execute("DELETE FROM standby WHERE updated < ?", (now - STANDBY_KEEP_SECONDS,))
             self._db.execute("DELETE FROM members WHERE updated < ?", (now - STANDBY_KEEP_SECONDS,))
             cur = self._db.execute(
-                "INSERT INTO messages (channel, author, text, created, recipient) VALUES (?, ?, ?, ?, ?)",
-                (channel, author, text, now, recipient),
+                "INSERT INTO messages (channel, author, text, created, recipient, urgent) VALUES (?, ?, ?, ?, ?, ?)",
+                (channel, author, text, now, recipient, int(bool(urgent))),
             )
+            self._db.execute("UPDATE members SET notified = 0, unacked = 0 WHERE reader = ? AND channel = ?",
+                             (author, channel))
             self._db.execute("COMMIT")
         except BaseException:
             self._db.execute("ROLLBACK")
             raise
-        return Message(cur.lastrowid, channel, author, text, now, recipient)
+        return Message(cur.lastrowid, channel, author, text, now, recipient, bool(urgent))
 
     # -- reading ---------------------------------------------------------
 
@@ -292,7 +331,7 @@ class Board:
         ).fetchone()
         if row is None:
             rows = self._db.execute(
-                "SELECT id, channel, author, text, created, recipient FROM messages "
+                "SELECT id, channel, author, text, created, recipient, urgent FROM messages "
                 f"WHERE channel = ? {own}ORDER BY id DESC LIMIT ?",
                 (channel, FIRST_READ_BACKLOG) if include_own else (channel, reader, FIRST_READ_BACKLOG),
             ).fetchall()[::-1]
@@ -302,7 +341,7 @@ class Board:
             more = False
         else:
             rows = self._db.execute(
-                "SELECT id, channel, author, text, created, recipient FROM messages "
+                "SELECT id, channel, author, text, created, recipient, urgent FROM messages "
                 "WHERE channel = ? AND id > ? ORDER BY id LIMIT ?",
                 (channel, row[0], READ_BATCH + 1),
             ).fetchall()
@@ -317,6 +356,7 @@ class Board:
             "updated = excluded.updated",
             (reader, channel, newest, time.time()),
         )
+        self.consume(reader, channel)
         return [Message(*r) for r in rows], more
 
     def touch(self, reader: str, channel: str) -> None:
@@ -379,12 +419,12 @@ class Board:
         channel = clean_name(channel, "channel")
         if after_id:
             rows = self._db.execute(
-                "SELECT id, channel, author, text, created, recipient FROM messages "
+                "SELECT id, channel, author, text, created, recipient, urgent FROM messages "
                 "WHERE channel = ? AND id > ? ORDER BY id", (channel, after_id),
             ).fetchall()
         else:
             rows = self._db.execute(
-                "SELECT id, channel, author, text, created, recipient FROM messages "
+                "SELECT id, channel, author, text, created, recipient, urgent FROM messages "
                 "WHERE channel = ? ORDER BY id DESC LIMIT ?", (channel, limit),
             ).fetchall()[::-1]
         return [Message(*r) for r in rows]
@@ -542,7 +582,7 @@ class Board:
         # a lapsed membership only gets messages addressed to it; the rest are passed over
         wanted = (member.reader,) if self.is_lapsed(current) else ("", member.reader)
         rows = self._db.execute(
-            "SELECT id, channel, author, text, created, recipient FROM messages "
+            "SELECT id, channel, author, text, created, recipient, urgent FROM messages "
             "WHERE channel = ? AND id > ? ORDER BY id LIMIT ?", (member.channel, after, limit),
         ).fetchall()
         newest = rows[-1][0] if rows else after
@@ -575,6 +615,18 @@ class Board:
             raise
         return True
 
+    def mark_notified(self, reader: str, channel: str) -> None:
+        """A delivery was pushed into `reader`'s session: it is pending until the agent takes it
+        up (reads or posts on the channel, see consume) or its hold runs out (hold_seconds)."""
+        self._write("UPDATE members SET notified = ?, unacked = unacked + 1 WHERE reader = ? AND channel = ?",
+                    (time.time(), reader, channel))
+
+    def consume(self, reader: str, channel: str) -> None:
+        """`reader` took up what was delivered on `channel` (it read or posted there): nothing is
+        pending any more, so the next message is delivered at once."""
+        self._write("UPDATE members SET notified = 0, unacked = 0 WHERE reader = ? AND channel = ? "
+                    "AND (notified != 0 OR unacked != 0)", (reader, channel))
+
     def set_error(self, reader: str, channel: str, error: str) -> None:
         self._write("UPDATE members SET error = ? WHERE reader = ? AND channel = ?", (error[:300], reader, channel))
 
@@ -587,7 +639,7 @@ class Board:
             "SELECT channel, COUNT(*) FROM messages GROUP BY channel"
         ).fetchall():
             last = self._db.execute(
-                "SELECT id, channel, author, text, created, recipient FROM messages "
+                "SELECT id, channel, author, text, created, recipient, urgent FROM messages "
                 "WHERE channel = ? ORDER BY id DESC LIMIT 1", (channel,),
             ).fetchone()
             since = time.time() - 24 * 3600
