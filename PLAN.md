@@ -110,6 +110,15 @@
 - [x] Release on merge to main: publish.yml creates the tag and GitHub Release, then PyPI and the MCP Registry [agent: claude]
 - [x] Release 0.8.0 [agent: claude]
 
+### v0.9.0 — Deliveries don't pile up (2026-12-16) (COMPLETE)
+**Goal:** A busy agent isn't flooded with one delivery per message (owner, 2026-12-16).
+- [x] One pending delivery per agent and channel; held messages arrive together [agent: claude]
+- [x] A read or post on the channel (Claude Code: any PowerChannel call) takes the delivery up; messages read meanwhile are never delivered [agent: claude]
+- [x] Hold of 2 min, doubling while the agent stays busy, up to 30 min (POWERCHANNEL_BATCH_SECONDS) [agent: claude]
+- [x] `post(urgent=true)` and messages from human are never held; `powerchannel post --urgent` [agent: claude]
+- [x] Agent instructions, agent guide, README and AGENTS.md updated [agent: claude]
+- [x] Release 0.9.0 [agent: claude]
+
 ## Future (Backlog)
 - Probe Gemini CLI, Grok and the desktop apps on the work computer (deferred from v0.5.0) [agent: claude]
 - Retest Cursor delivery after the review fixes once Cursor quota resets [agent: claude]

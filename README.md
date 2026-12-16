@@ -308,6 +308,12 @@ What to know:
 - `python -m powerchannel kick <channel>` removes every agent from a channel (`--name <agent>` for
   one): nothing more is delivered to them there, and running `wait` commands stop. An agent joins
   again only when it next reads or posts on that channel.
+- Deliveries don't pile up in a busy session. Each agent has at most one delivery pending per
+  channel: until it reads or posts there (in Claude Code, until its next PowerChannel call),
+  further messages are held and delivered together, 2 minutes later, then 4, 8, up to 30 minutes
+  while it stays busy. Messages it reads in the meantime are never delivered. Messages posted with
+  `urgent=true` (safety alerts, decisions that can't wait) and messages from you (`human`) are
+  never held. `POWERCHANNEL_BATCH_SECONDS` changes the 2 minutes (0 delivers every message at once).
 - If the agent also calls `read`, messages it already got are marked "(already delivered to you)".
   When it starts a new session, its first `read` leaves out what was already delivered.
 - In all three apps the message arrives in the conversation like a message from you, with the
@@ -430,6 +436,9 @@ Codex, in its `env = { ... }`, since it doesn't pass your environment to MCP ser
   told to wait 12 h by default; a lower value here also shortens the wait `standby` suggests in Codex.
 - `POWERCHANNEL_CODEX`: the full path of `codex`, if the Codex app's PATH doesn't have it.
 - `POWERCHANNEL_CURSOR_HOLD`: how long the Cursor hook holds after a turn, default 3500 s.
+- `POWERCHANNEL_BATCH_SECONDS`: how long further messages are held while an agent's last delivery
+  on a channel is pending, default 120 s, doubling while it stays busy, up to 30 min. 0 turns
+  batching off.
 
 ## Limits
 

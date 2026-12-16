@@ -16,7 +16,7 @@ CLAUDE_ENV = {"CLAUDE_CODE_MESSAGING_SOCKET": r"\\.\pipe\x", "CLAUDE_CODE_MESSAG
 class FakeRelay:
     started = 0
 
-    def __init__(self, path, busy=None):
+    def __init__(self, path, busy=None, activity=None):
         self.path = path
 
     def ensure_running(self):
