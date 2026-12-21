@@ -118,8 +118,86 @@ MCP connector. Conceptual JSON (do not paste placeholder paths unchanged):
 
 Grok Bot may share the cloud computer with other bots. Only authorize this
 connector/token for the intended agent; do not expose unrelated connectors.
-If stdio is not available, stop and choose a secure authenticated remote MCP
-deployment instead of exposing the Surface or creating a public endpoint.
+If stdio is not available, use the authenticated remote mode in 4b instead of
+exposing the Surface without authentication.
+
+## 4b. Remote mode for hosted clients (claude.ai connector)
+
+A hosted client such as a claude.ai project chat cannot start a local stdio
+command. For it, run one bot's adapter as a remote MCP server on an always-on
+machine and add it as a custom connector. The tools are the same five.
+
+```sh
+python -m powerchannel.telegram serve --profile /abs/engineering.json \
+    --http --public-url https://<your-host> [--host 127.0.0.1] [--port 8765]
+```
+
+- The endpoint is `<public-url>/mcp`. It listens on `127.0.0.1:8765` by
+  default; put an HTTPS tunnel or reverse proxy in front of it. Plain HTTP is
+  refused except for `localhost`. Requests whose `Host` is not the public URL
+  (or local) are refused.
+- Every request needs a bearer token. Two ways to get one:
+  - **OAuth (claude.ai):** the client registers itself and sends you to
+    `<public-url>/login`. Enter the server secret there once. Access tokens last
+    an hour, refresh tokens 30 days and rotate. Five wrong secrets lock the
+    page for 15 minutes.
+  - **The server secret as a static header** (`Authorization: Bearer <secret>`),
+    for clients with fixed headers, such as `claude mcp add --transport http
+    ... --header "Authorization: Bearer ..."`.
+- Create the secret once with `python -m powerchannel.telegram http-secret`
+  (a 0600 file next to the token; it prints the value on that terminal only),
+  or set `POWERCHANNEL_HTTP_SECRET` through the host's secret store. Anyone
+  with the secret can post as this bot: keep it like the bot token.
+- Only hashes of issued tokens are stored (`<bot>-<chat>.oauth.json`). Delete
+  that file to sign every client out; change the secret to block new sign-ins.
+- **One consumer per bot token still applies.** When a bot moves to the
+  remote server, stop its local stdio registration everywhere else.
+- Receiving stays manual: a hosted client reads when it is invoked, as with
+  stdio. `/health` answers `ok` for uptime checks.
+
+### Example: Linux host with a tunnel
+
+```sh
+python3 -m venv ~/.powerchannel-online/venv
+~/.powerchannel-online/venv/bin/python -m pip install "git+https://github.com/CynaCons/PowerChannel@<branch>"
+PY=~/.powerchannel-online/venv/bin/python
+$PY -m powerchannel.telegram configure --profile ~/.powerchannel-online/engineering.json
+$PY -m powerchannel.telegram status    --profile ~/.powerchannel-online/engineering.json
+$PY -m powerchannel.telegram http-secret
+```
+
+HTTPS in front, pick one:
+
+- **Tailscale Funnel** (stable `https://<machine>.<tailnet>.ts.net`, no domain):
+  `tailscale funnel --bg 8765`.
+- **Cloudflare named tunnel** (your own domain): route a hostname to
+  `http://127.0.0.1:8765`.
+- **Cloudflare quick tunnel** for a first try only:
+  `cloudflared tunnel --url http://127.0.0.1:8765`. Its URL changes on every
+  restart, and the connector must then be added again.
+
+Keep it running with a systemd user service (`loginctl enable-linger $USER`
+so it survives logout):
+
+```ini
+# ~/.config/systemd/user/powerchannel-online.service
+[Unit]
+Description=PowerChannel Online (engineering, HTTP)
+After=network-online.target
+
+[Service]
+ExecStart=%h/.powerchannel-online/venv/bin/python -m powerchannel.telegram serve --profile %h/.powerchannel-online/engineering.json --http --public-url https://<your-host>
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+`systemctl --user daemon-reload && systemctl --user enable --now powerchannel-online`
+
+Then in claude.ai: Settings > Connectors > Add custom connector, URL
+`https://<your-host>/mcp`, no OAuth client ID or secret. Click Connect, and enter
+the server secret on the PowerChannel page that opens.
 
 ## 5. Agent tools and end-to-end test
 

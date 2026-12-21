@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "CynaCons" }]
 keywords = ["mcp", "agents", "claude", "codex", "cursor", "coordination"]
 dependencies = [
-  "mcp>=1.2,<2",  # FastMCP; 2.x changed the server API
+  "mcp>=1.25,<2",  # FastMCP + OAuth server routes (HTTP mode); 2.x changed the server API
 ]
 
 [project.optional-dependencies]

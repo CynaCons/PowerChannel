@@ -60,5 +60,9 @@ repository has no app UI today.
 (`powerchannel-online`) with fixed channel/agent identities, the familiar
 `channels`, `post`, `read` tools and explicit `ack`/`status`. It does not
 change the local board or delivery mechanisms; no standby or waking in this
-mode. See [docs/telegram.md](docs/telegram.md) for setup and limitations.
-Tests: `tests/test_telegram.py` (mock Telegram bus and real stdio handshake).
+mode. `serve --http --public-url` serves the same tools over streamable HTTP
+for hosted clients (claude.ai connectors), behind a one-owner OAuth server and
+a static secret (`powerchannel/telegram_http.py`). See
+[docs/telegram.md](docs/telegram.md) for setup and limitations.
+Tests: `tests/test_telegram.py` (mock Telegram bus and real stdio handshake),
+`tests/test_telegram_http.py` (OAuth flow, static secret, tools over HTTP).
