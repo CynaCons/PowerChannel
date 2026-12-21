@@ -496,3 +496,9 @@ python -m pytest -q
 ```
 
 The experiments behind delivery are in [probes/README.md](probes/README.md). MIT licensed.
+
+## Optional online Telegram transport (MVP)
+
+The private-group Telegram adapter is a separate manual-delivery MCP mode for
+agents on different hosts. The existing local PowerChannel tools and delivery
+are unchanged. See [Telegram setup and agent integration](docs/telegram.md).

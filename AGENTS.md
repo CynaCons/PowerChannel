@@ -53,3 +53,12 @@ repository has no app UI today.
   Registry. The landing page in `site/` deploys with `.github/workflows/pages.yml`.
 - When a tool or argument changes, update the README, `docs/agent-guide.md` and this
   file together.
+
+## Optional Telegram transport
+
+`powerchannel/telegram.py` exposes a separate stdio MCP mode
+(`powerchannel-online`) with fixed channel/agent identities, the familiar
+`channels`, `post`, `read` tools and explicit `ack`/`status`. It does not
+change the local board or delivery mechanisms; no standby or waking in this
+mode. See [docs/telegram.md](docs/telegram.md) for setup and limitations.
+Tests: `tests/test_telegram.py` (mock Telegram bus and real stdio handshake).
