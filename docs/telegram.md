@@ -157,6 +157,9 @@ python -m powerchannel.telegram serve --profile /abs/engineering.json \
 
 ### Example: Linux host with a tunnel
 
+For a Google Cloud e2-micro (Free Tier) there is a one-script setup that does
+all of the below: [gcp.md](gcp.md) and `deploy/gcp/bootstrap.sh`.
+
 ```sh
 python3 -m venv ~/.powerchannel-online/venv
 ~/.powerchannel-online/venv/bin/python -m pip install "git+https://github.com/CynaCons/PowerChannel@<branch>"
