@@ -8,7 +8,7 @@
 
   var TOOLS = [
     { id: 'flow', name: 'PowerFlow', url: 'https://cynacons.github.io/PowerFlow/',
-      line: 'Turns a rough request into proven work, and learns how you want it done.' },
+      line: 'Helps your agent work out what you mean, and remember what it learns.' },
     { id: 'plan', name: 'PowerPlan', url: 'https://cynacons.github.io/powerplan/',
       line: 'Your PLAN.md, as an editor for you and an MCP API for your agents.' },
     { id: 'board', name: 'PowerBoard', url: 'https://cynacons.github.io/PowerBoard/',
@@ -119,7 +119,7 @@
         '<span class="d">' + esc(t.line) + '</span></a>';
     });
     html += '</div><figure class="pt-family-diagram" style="margin:28px 0 0">' +
-      '<img class="pt-light-only" loading="lazy" width="980" height="556" src="' + base + 'power-tools-light.svg" alt="How the Power tools fit together: PowerFlow turns your words into a request, a proof and an answer, and drives the others; PowerPlan holds the plan and kicks it off onto the Agent Board in PowerScroll or PowerBoard; PowerSpawn starts the agents and puts each one on the board; ticks flow back into the plan; PowerConsensus has several agents agree on one document and records the run; PowerGit is where you review what the agents changed.">' +
+      '<img class="pt-light-only" loading="lazy" width="980" height="556" src="' + base + 'power-tools-light.svg" alt="How the Power tools fit together: PowerFlow works out what you mean and guides the work from your words to the answer; PowerPlan holds the plan and kicks it off onto the Agent Board in PowerScroll or PowerBoard; PowerSpawn starts the agents and puts each one on the board; ticks flow back into the plan; PowerConsensus has several agents agree on one document and records the run; PowerGit is where you review what the agents changed.">' +
       '<img class="pt-dark-only" loading="lazy" width="980" height="556" src="' + base + 'power-tools-dark.svg" alt="">' +
       '</figure></div>';
     host.className = 'pt-family';
