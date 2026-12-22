@@ -48,6 +48,7 @@
   --hue-roadmap: #be3468;  --hue-roadmap-d: #f17ca7;
   --hue-consensus: #62700f; --hue-consensus-d: #b8c95a;
   --hue-git: #1553c9;      --hue-git-d: #7ec6ff;
+  --hue-flow: #93329e;     --hue-flow-d: #df95ec;
 
   --tool: var(--ink);
 
@@ -72,6 +73,7 @@
 :root[data-tool='roadmap'] { --tool: var(--hue-roadmap); }
 :root[data-tool='consensus'] { --tool: var(--hue-consensus); }
 :root[data-tool='git'] { --tool: var(--hue-git); }
+:root[data-tool='flow'] { --tool: var(--hue-flow); }
 
 /* Dark: by the system, unless the visitor picked a theme (data-theme). */
 @media (prefers-color-scheme: dark) {
@@ -81,7 +83,7 @@
     --code-bg: #0b0e0f; --code-ink: #dfe6e4; --code-dim: #7c8987;
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -26px rgba(0, 0, 0, 0.8);
     --hue-scroll: var(--hue-scroll-d); --hue-board: var(--hue-board-d); --hue-spawn: var(--hue-spawn-d);
-    --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d); --hue-git: var(--hue-git-d);
+    --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d); --hue-git: var(--hue-git-d); --hue-flow: var(--hue-flow-d);
     color-scheme: dark;
   }
 }
@@ -91,7 +93,7 @@
   --code-bg: #0b0e0f; --code-ink: #dfe6e4; --code-dim: #7c8987;
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -26px rgba(0, 0, 0, 0.8);
   --hue-scroll: var(--hue-scroll-d); --hue-board: var(--hue-board-d); --hue-spawn: var(--hue-spawn-d);
-  --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d); --hue-git: var(--hue-git-d);
+  --hue-plan: var(--hue-plan-d); --hue-channel: var(--hue-channel-d); --hue-roadmap: var(--hue-roadmap-d); --hue-consensus: var(--hue-consensus-d); --hue-git: var(--hue-git-d); --hue-flow: var(--hue-flow-d);
   color-scheme: dark;
 }
 
@@ -152,6 +154,7 @@ kbd {
 .pt-mark[data-m='roadmap'] { --mark: var(--hue-roadmap); }
 .pt-mark[data-m='consensus'] { --mark: var(--hue-consensus); }
 .pt-mark[data-m='git'] { --mark: var(--hue-git); }
+.pt-mark[data-m='flow'] { --mark: var(--hue-flow); }
 .pt-mark-sm { width: 16px; height: 16px; border-radius: 4px; }
 
 /* ---------- Family bar (rendered by power.js) ---------- */
@@ -160,6 +163,7 @@ kbd {
   font-size: 12.5px; color: var(--muted);
 }
 .pt-familybar .pt-wrap { display: flex; align-items: center; gap: 18px; min-height: 36px; }
+.pt-familybar li a { position: relative; } /* keeps the hidden "Power" inside the scrolling row, or phones scroll sideways */
 .pt-familybar-name {
   font-family: var(--mono); font-variation-settings: var(--code-bold);
   letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; color: var(--ink);
