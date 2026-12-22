@@ -126,6 +126,18 @@ def test_full_oauth_flow_and_tools(app):
         assert value not in saved
 
 
+def test_login_page_lets_the_form_redirect_to_the_client(app):
+    # Chrome checks form-action against the 302 that answers the POST, so a bare
+    # 'self' blocks the return to claude.ai and the next tap says "expired".
+    client, *_ = app
+    _, _, req, r = oauth_login(client)
+    page = client.get(f"/login?req={req}")
+    assert "form-action 'self' https://claude.ai;" in page.headers["content-security-policy"] + ";"
+    # A lost redirect can be retried: Allow again issues a new, different code.
+    again = client.post("/login", data={"req": req, "secret": SECRET}, follow_redirects=False)
+    assert again.status_code == 302 and again.headers["location"] != r.headers["location"]
+
+
 def test_wrong_secret_refused_then_locked(app):
     client, *_ = app
     _, _, req, r = oauth_login(client, "wrong" * 8)

@@ -53,7 +53,8 @@ if ! command -v tailscale >/dev/null; then
 fi
 # 1 GB of RAM is enough to run the server; a small swap file keeps pip and apt
 # from being killed on an e2-micro.
-if [ "$(swapon --show --noheadings | wc -l)" -eq 0 ] && [ ! -e /swapfile ]; then
+# (/proc/swaps, not swapon: /sbin is not on a normal user's PATH on Debian.)
+if [ "$(tail -n +2 /proc/swaps | wc -l)" -eq 0 ] && [ ! -e /swapfile ]; then
   sudo fallocate -l 1G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile >/dev/null
   sudo swapon /swapfile && echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
 fi
@@ -72,8 +73,22 @@ if [ ! -s "$DEST_PROFILE" ]; then
     cp "$PROFILE" "$DEST_PROFILE"
   else
     echo "No profile at $PROFILE."
-    echo "Paste the contents of engineering.json (it holds no token), then press Enter and Ctrl-D:"
-    cat > "$DEST_PROFILE"
+    echo "Paste the whole contents of engineering.json (it holds no token)."
+    echo "It is read as soon as the pasted text is complete JSON; press Enter if it waits."
+    python3 -c '
+import json, sys
+text = ""
+for line in sys.stdin:
+    text += line
+    try:
+        json.loads(text)
+    except ValueError:
+        continue
+    open(sys.argv[1], "w").write(text)
+    break
+else:
+    sys.exit("The pasted text never became complete JSON.")
+' "$DEST_PROFILE"
   fi
   chmod 600 "$DEST_PROFILE"
 fi

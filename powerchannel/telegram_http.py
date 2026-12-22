@@ -21,6 +21,7 @@ import hmac
 import html
 import json
 import os
+import re
 import secrets
 import threading
 import time
@@ -136,8 +137,11 @@ class OwnerAuth:
     def approve(self, req: str) -> str:
         """Turn an unlocked login into a redirect carrying a one-time code."""
         with self.lock:
-            client_id, params, expires = self.pending.pop(req)
+            # Kept until it expires: if the browser loses the redirect, Allow can be
+            # pressed again. Each press issues a fresh single-use code.
+            client_id, params, expires = self.pending[req]
             if expires < time.time():
+                del self.pending[req]
                 raise KeyError(req)
             code = secrets.token_urlsafe(32)
             self.codes[code] = AuthorizationCode(
@@ -228,10 +232,17 @@ def login_routes(auth: OwnerAuth, mcp):
     from starlette.requests import Request
     from starlette.responses import HTMLResponse, RedirectResponse
 
-    def page(body, status=200):
+    def page(body, status=200, redirect_uri=None):
+        # Chrome applies form-action to the redirect that answers the form POST
+        # too, so the client's callback origin must be allowed alongside 'self'.
+        targets = "'self'"
+        if redirect_uri:
+            u = urlparse(str(redirect_uri))
+            if u.scheme in ("https", "http") and re.fullmatch(r"[A-Za-z0-9.\-:\[\]]+", u.netloc):
+                targets += f" {u.scheme}://{u.netloc}"
         return HTMLResponse(_PAGE.format(body=body), status_code=status,
                             headers={"Cache-Control": "no-store", "X-Frame-Options": "DENY",
-                                     "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'"})
+                                     "Content-Security-Policy": f"default-src 'none'; style-src 'unsafe-inline'; form-action {targets}"})
 
     def form(req, client, error=""):
         name = html.escape(client.get("client_name") or "An MCP client")
@@ -253,12 +264,13 @@ def login_routes(auth: OwnerAuth, mcp):
         if not pending:
             return page("<p>This sign-in link has expired. Start again from the app.</p>", 400)
         client = auth.clients.get(pending[0], {})
+        redirect_uri = pending[1].redirect_uri
         if secret is None:
-            return page(form(req, client))
+            return page(form(req, client), redirect_uri=redirect_uri)
         if auth.locked_out():
             return page("<p class=err>Too many wrong attempts. Try again in 15 minutes.</p>", 429)
         if not auth.check_secret(secret):
-            return page(form(req, client, "That is not the server secret."), 401)
+            return page(form(req, client, "That is not the server secret."), 401, redirect_uri)
         return RedirectResponse(auth.approve(req), status_code=302)
 
     @mcp.custom_route("/health", methods=["GET"])
