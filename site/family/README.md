@@ -1,5 +1,10 @@
 # Power tools site system
 
+The family's public name is "Power Tools for AI agents": use it in full wherever a visitor reads it, because
+"Power tools" alone finds drills and games. Each page title is the tool's name plus what it does
+("PowerSpawn: run AI coding agents from one place"), the same words on the site, in the README
+and in the MCP Registry.
+
 This folder is shared by the nine Power tools sites (PowerFlow, PowerPlan, PowerBoard,
 PowerSpawn, PowerChannel, PowerScroll, PowerRoadmap, PowerConsensus, PowerGit). Every repository has an
 identical copy at `site/family/` (PowerGit, whose site is a Vite app: `website/public/family/`). **Change it in one repository, then copy the

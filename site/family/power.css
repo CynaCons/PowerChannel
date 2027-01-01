@@ -169,6 +169,7 @@ kbd {
   letter-spacing: 0.06em; text-transform: uppercase; font-size: 11px; color: var(--ink);
   text-decoration: none; white-space: nowrap;
 }
+@media (max-width: 1140px) { .pt-familybar-for { display: none; } } /* the nine tools need the room */
 .pt-familybar nav { min-width: 0; flex: 0 1 auto; }
 .pt-familybar ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
 .pt-familybar ul::-webkit-scrollbar { display: none; }

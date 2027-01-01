@@ -1,6 +1,6 @@
 /* Power tools: shared site behaviour. Identical in all nine repos (site/family/).
    - the family bar (links across the nine tools) and the theme switch
-   - the "Part of the Power tools" section, wherever a page has <div data-pt-family>
+   - the "Power Tools for AI agents" section, wherever a page has <div data-pt-family>
    - copy buttons ([data-copy] next to a <code>)
    - marks: <span class="pt-mark" data-m="plan"></span> gets its glyph */
 (function () {
@@ -86,8 +86,8 @@
 
   // ---- family bar ----
   function familyBar(host) {
-    var html = '<div class="pt-wrap"><a class="pt-familybar-name" href="https://github.com/CynaCons">Power tools</a>' +
-      '<nav aria-label="Power tools"><ul>';
+    var html = '<div class="pt-wrap"><a class="pt-familybar-name" href="https://github.com/CynaCons">Power Tools<span class="pt-familybar-for"> for AI agents</span></a>' +
+      '<nav aria-label="Power Tools for AI agents"><ul>';
     TOOLS.forEach(function (t) {
       html += '<li><a href="' + t.url + '"' + (t.id === current ? ' aria-current="page"' : '') + '>' +
         '<span class="pt-mark pt-mark-sm" data-m="' + t.id + '">' + markSvg(t.id) + '</span>' +
@@ -105,7 +105,7 @@
   function familySection(host) {
     var base = host.getAttribute('data-pt-family') || 'family/';
     var html = '<div class="pt-wrap"><div class="pt-section-head">' +
-      '<p class="pt-kicker">The Power tools</p>' +
+      '<p class="pt-kicker">Power Tools for AI agents</p>' +
       '<h2 class="pt-display">Plan it, put it on a board, let agents do it.</h2>' +
       '<p class="pt-lede">Nine small, local-first tools for working with AI agents. Each works on its own; ' +
       'together they cover the request, the plan, the work, the agents, the conversation, the agreement and the review.</p></div>' +
