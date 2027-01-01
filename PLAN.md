@@ -119,6 +119,12 @@
 - [x] Agent instructions, agent guide, README and AGENTS.md updated [agent: claude]
 - [x] Release 0.9.0 [agent: claude]
 
+### v0.9.1 — A title that says what it does (COMPLETE)
+**Goal:** Owner request 2026-12-31: the tool names drown in gaming results when people search. The name stays; every title now says what the tool does, and the family is called "Power Tools for AI agents".
+- [x] "PowerChannel: let your AI coding agents talk to each other" on the site, in the README and as the MCP Registry title [agent: claude-opus-5-6]
+- [x] "Power Tools for AI agents" in the family bar, section, footer and diagram (`site/family/`, same copy in all nine repos) [agent: claude-opus-5-6]
+- [x] Release v0.9.1; no change to how the tool works [agent: claude-opus-5-6]
+
 ## Future (Backlog)
 - Probe Gemini CLI, Grok and the desktop apps on the work computer (deferred from v0.5.0) [agent: claude]
 - Retest Cursor delivery after the review fixes once Cursor quota resets [agent: claude]

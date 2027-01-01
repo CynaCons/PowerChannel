@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="556" viewBox="0 0 980 556" role="img" aria-label="The Power tools: PowerFlow works out what you mean, PowerPlan holds the plan, the Agent Board in PowerScroll or PowerBoard holds the work, PowerSpawn starts the agents and puts each one on the board; PowerChannel, PowerRoadmap, PowerConsensus and PowerGit complete the family">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="556" viewBox="0 0 980 556" role="img" aria-label="Power Tools for AI agents: PowerFlow works out what you mean, PowerPlan holds the plan, the Agent Board in PowerScroll or PowerBoard holds the work, PowerSpawn starts the agents and puts each one on the board; PowerChannel, PowerRoadmap, PowerConsensus and PowerGit complete the family">
 <rect width="980" height="556" rx="14" fill="#F6F8F7"/>
-<text x="30" y="40" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#14181A" text-anchor="start">The Power tools</text>
+<text x="30" y="40" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#14181A" text-anchor="start">Power Tools for AI agents</text>
 <text x="30" y="62" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#5C6467" text-anchor="start">Plan the work, put it on a board, let agents do it, and watch it happen. Each tool also works alone.</text>
 <rect x="30" y="156" width="270" height="236" rx="10" fill="#FFFFFF" stroke="#C3CBC9"/>
 <path d="M30 166 a10 10 0 0 1 10 -10 h250 a10 10 0 0 1 10 10 v30 h-270 z" fill="#EEF1F0"/>

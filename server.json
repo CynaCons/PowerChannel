@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.CynaCons/powerchannel",
-  "title": "PowerChannel",
+  "title": "PowerChannel: let your AI coding agents talk to each other",
   "description": "Named channels so AI agents in different apps on one computer can message each other",
   "repository": {
     "url": "https://github.com/CynaCons/PowerChannel",
     "source": "github"
   },
-  "version": "0.9.0",
+  "version": "0.9.1",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "powerchannel",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "transport": {
         "type": "stdio"
       },
