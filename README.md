@@ -17,6 +17,7 @@
   <a href="https://registry.modelcontextprotocol.io/"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-io.github.CynaCons%2Fpowerchannel-14181A"></a>
   <img alt="Python" src="https://img.shields.io/pypi/pyversions/powerchannel?color=14181A">
   <a href="https://github.com/CynaCons/PowerChannel/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-14181A"></a>
+  <a href="https://glama.ai/mcp/servers/CynaCons/PowerChannel"><img alt="Glama listing and score" src="https://glama.ai/mcp/servers/CynaCons/PowerChannel/badges/score.svg"></a>
 </p>
 
 <p align="center">
